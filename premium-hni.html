@@ -2543,30 +2543,77 @@
       background: #141419;
     }
 
-    .pp-zcal-shell {
-      max-width: 780px;
-      margin: clamp(32px, 4vw, 48px) auto 0;
-      background:
-        radial-gradient(70% 65% at 50% 112%, rgba(154, 88, 224, 0.22) 0%, rgba(102, 56, 168, 0.08) 46%, transparent 74%),
-        linear-gradient(180deg, rgba(28, 28, 35, 0.96) 0%, rgba(17, 17, 22, 0.99) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 28px;
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.09) inset,
-        var(--shadow-dark-stage);
-      overflow: hidden;
+    /* Steep-Inspired Full-Width Prism Backdrop Stage + Frosted Glass Zcal Booking Window */
+    .pp-zcal-stage {
       position: relative;
+      max-width: 1200px;
+      min-height: clamp(540px, 46.5vw, 668px);
+      margin: clamp(36px, 4.4vw, 54px) auto 0;
+      padding: clamp(32px, 4vw, 50px) clamp(28px, 3.6vw, 46px);
+      border-radius: 20px;
+      background: #161619;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 32px 72px -20px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-start;
+      isolation: isolate;
     }
 
-    /* Animated subtle top-edge light beam across Zcal Private-Office Shell */
+    .pp-zcal-stage__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      opacity: 0.72;
+      filter: saturate(0.92);
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .pp-zcal-shell {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 604px);
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(
+        158deg,
+        rgba(24, 24, 32, 0.36) 0%,
+        rgba(18, 18, 25, 0.5) 54%,
+        rgba(15, 15, 21, 0.6) 100%
+      );
+      backdrop-filter: blur(32px) saturate(112%);
+      -webkit-backdrop-filter: blur(32px) saturate(112%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.18) inset,
+        0 0 0 1px rgba(0, 0, 0, 0.22),
+        0 30px 64px -16px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    /* Animated subtle top-edge light beam across Zcal Frosted Glass Shell */
     .pp-zcal-shell::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 14%;
-      right: 14%;
+      left: 8%;
+      right: 8%;
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(232, 184, 125, 0.7) 50%, transparent 100%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(125, 211, 252, 0.58) 32%,
+        rgba(246, 215, 167, 0.72) 68%,
+        transparent 100%
+      );
       z-index: 3;
       pointer-events: none;
       animation: ppBeamBreath 5s ease-in-out infinite alternate;
@@ -2578,18 +2625,19 @@
     }
 
     .pp-zcal-chrome {
-      padding: 15px 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.02);
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.04);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 12px;
+      gap: 8px 12px;
+      font-size: 11px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--color-dark-secondary);
+      color: rgba(242, 244, 250, 0.9);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.42);
     }
 
     .pp-zcal-chrome .pp-panel__id {
@@ -2600,7 +2648,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: #e8b87d;
+      color: #f6d7a7;
     }
 
     .pp-zcal-live__dot {
@@ -2635,13 +2683,14 @@
     }
 
     .pp-zcal-mount {
-      padding: clamp(28px, 4.2vw, 46px) clamp(22px, 3.6vw, 42px) clamp(26px, 3.6vw, 38px);
+      flex: 1 1 auto;
+      padding: clamp(30px, 3.6vw, 44px) clamp(20px, 2.5vw, 30px) clamp(26px, 3.2vw, 36px);
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: 28px;
     }
 
     .pp-intake-kicker {
@@ -2649,33 +2698,33 @@
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--color-dark-muted);
+      color: rgba(236, 240, 248, 0.84);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
     }
 
     .pp-intake-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
       text-align: left;
     }
 
     .pp-intake-item {
-      padding: 16px 16px 15px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      padding: 16px 15px 15px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.048);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       transition: border-color 0.25s var(--ease-steep), background-color 0.25s var(--ease-steep), transform 0.25s var(--ease-spring);
     }
 
     .pp-intake-item:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(232, 184, 125, 0.34);
+      background: rgba(255, 255, 255, 0.085);
+      border-color: rgba(232, 184, 125, 0.46);
       transform: translateY(-2px);
     }
 
@@ -2734,21 +2783,21 @@
     .pp-zcal-mount__micro {
       font-size: 14px;
       line-height: 1.55;
-      color: var(--color-dark-secondary);
-      max-width: 520px;
+      color: rgba(232, 236, 244, 0.84);
+      max-width: 500px;
     }
 
     .pp-zcal-meta {
       width: 100%;
       padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 10px 24px;
+      gap: 10px 20px;
       font-size: 12px;
-      color: var(--color-dark-muted);
+      color: rgba(212, 216, 228, 0.74);
     }
 
     .pp-zcal-meta__item {
@@ -2762,10 +2811,48 @@
       height: 4px;
       border-radius: 50%;
       background: #e8b87d;
-      opacity: 0.8;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 1080px) {
+      .pp-zcal-stage {
+        min-height: 540px;
+        padding: clamp(24px, 3.2vw, 34px);
+      }
+
+      .pp-zcal-stage__bg {
+        object-position: 70% center;
+      }
+
+      .pp-zcal-shell {
+        width: min(100%, 560px);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .pp-zcal-stage {
+        min-height: auto;
+        justify-content: center;
+        padding: clamp(18px, 4vw, 30px);
+      }
+
+      .pp-zcal-stage__bg {
+        object-position: 72% 24%;
+        opacity: 0.62;
+      }
+
+      .pp-zcal-shell {
+        width: 100%;
+        max-width: 600px;
+      }
     }
 
     @media (max-width: 680px) {
+      .pp-zcal-stage {
+        padding: 14px;
+        border-radius: 18px;
+      }
+
       .pp-intake-grid {
         grid-template-columns: 1fr;
       }
@@ -4712,70 +4799,74 @@
           </p>
         </div>
 
-        <div class="pp-zcal-shell pp-spotlight-card reveal">
-          <div class="pp-zcal-chrome">
-            <span class="pp-panel__id">
-              <span class="pp-panel__diamond" aria-hidden="true"></span>
-              <span>Managing Principal &middot; Direct 1-on-1 Calendar</span>
-            </span>
-            <span class="pp-zcal-live">
-              <span class="pp-zcal-live__dot" aria-hidden="true"></span>
-              <span>30 Minutes &middot; Global Time Zones</span>
-            </span>
-          </div>
+        <div class="pp-zcal-stage reveal">
+          <img src="assets/zcal.webp" alt="" aria-hidden="true" width="1678" height="937" loading="lazy" decoding="async" class="pp-zcal-stage__bg">
 
-          <div class="pp-zcal-mount" id="zcal-pillai-scheduler">
-            <span class="pp-intake-kicker">Three quick prompts before selecting your slot</span>
-
-            <div class="pp-intake-grid" aria-label="Three quick intake prompts">
-              <div class="pp-intake-item">
-                <div class="pp-intake-item__head">
-                  <span class="pp-intake-item__num" aria-hidden="true">01</span>
-                  <svg class="pp-intake-item__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2.5" y="5" width="13" height="10" rx="2" />
-                    <path d="M6.5 5V3.8A1.3 1.3 0 0 1 7.8 2.5h2.4a1.3 1.3 0 0 1 1.3 1.3V5" />
-                  </svg>
-                </div>
-                <span class="pp-intake-item__title">Role or Business</span>
-              </div>
-
-              <div class="pp-intake-item">
-                <div class="pp-intake-item__head">
-                  <span class="pp-intake-item__num" aria-hidden="true">02</span>
-                  <svg class="pp-intake-item__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M2.5 13.5L6.5 9.5L9.5 11.8L15.5 5.5" />
-                    <path d="M12 5.5h3.5V9" />
-                  </svg>
-                </div>
-                <span class="pp-intake-item__title">Current Investment Familiarity</span>
-              </div>
-
-              <div class="pp-intake-item">
-                <div class="pp-intake-item__head">
-                  <span class="pp-intake-item__num" aria-hidden="true">03</span>
-                  <svg class="pp-intake-item__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="9" cy="9" r="6.5" />
-                    <circle cx="9" cy="9" r="2.2" />
-                  </svg>
-                </div>
-                <span class="pp-intake-item__title">Primary Goal</span>
-              </div>
+          <div class="pp-zcal-shell pp-spotlight-card">
+            <div class="pp-zcal-chrome">
+              <span class="pp-panel__id">
+                <span class="pp-panel__diamond" aria-hidden="true"></span>
+                <span>Managing Principal &middot; Direct 1-on-1 Calendar</span>
+              </span>
+              <span class="pp-zcal-live">
+                <span class="pp-zcal-live__dot" aria-hidden="true"></span>
+                <span>30 Minutes &middot; Global Time Zones</span>
+              </span>
             </div>
 
-            <div class="pp-zcal-cta-wrap">
-              <a href="https://zcal.co/i/RupuAWcS" target="_blank" rel="noopener noreferrer" class="btn btn--primary pp-zcal-cta">
-                <span>Open Zcal appointment calendar</span>
-                <span class="arrow" aria-hidden="true">&rarr;</span>
-              </a>
-              <p class="pp-zcal-mount__micro">
-                Direct 30-minute conversation with Renjith R Pillai. Complete discretion. Zero obligation.
-              </p>
-            </div>
+            <div class="pp-zcal-mount" id="zcal-pillai-scheduler">
+              <span class="pp-intake-kicker">Three quick prompts before selecting your slot</span>
 
-            <div class="pp-zcal-meta" aria-hidden="true">
-              <span class="pp-zcal-meta__item"><span class="pp-zcal-meta__dot"></span>Opens in a new private tab</span>
-              <span class="pp-zcal-meta__item"><span class="pp-zcal-meta__dot"></span>Instant calendar invite</span>
-              <span class="pp-zcal-meta__item"><span class="pp-zcal-meta__dot"></span>Zero sales staff</span>
+              <div class="pp-intake-grid" aria-label="Three quick intake prompts">
+                <div class="pp-intake-item">
+                  <div class="pp-intake-item__head">
+                    <span class="pp-intake-item__num" aria-hidden="true">01</span>
+                    <svg class="pp-intake-item__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2.5" y="5" width="13" height="10" rx="2" />
+                      <path d="M6.5 5V3.8A1.3 1.3 0 0 1 7.8 2.5h2.4a1.3 1.3 0 0 1 1.3 1.3V5" />
+                    </svg>
+                  </div>
+                  <span class="pp-intake-item__title">Role or Business</span>
+                </div>
+
+                <div class="pp-intake-item">
+                  <div class="pp-intake-item__head">
+                    <span class="pp-intake-item__num" aria-hidden="true">02</span>
+                    <svg class="pp-intake-item__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2.5 13.5L6.5 9.5L9.5 11.8L15.5 5.5" />
+                      <path d="M12 5.5h3.5V9" />
+                    </svg>
+                  </div>
+                  <span class="pp-intake-item__title">Current Investment Familiarity</span>
+                </div>
+
+                <div class="pp-intake-item">
+                  <div class="pp-intake-item__head">
+                    <span class="pp-intake-item__num" aria-hidden="true">03</span>
+                    <svg class="pp-intake-item__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="9" cy="9" r="6.5" />
+                      <circle cx="9" cy="9" r="2.2" />
+                    </svg>
+                  </div>
+                  <span class="pp-intake-item__title">Primary Goal</span>
+                </div>
+              </div>
+
+              <div class="pp-zcal-cta-wrap">
+                <a href="https://zcal.co/i/RupuAWcS" target="_blank" rel="noopener noreferrer" class="btn btn--primary pp-zcal-cta">
+                  <span>Open Zcal appointment calendar</span>
+                  <span class="arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <p class="pp-zcal-mount__micro">
+                  Direct 30-minute conversation with Renjith R Pillai. Complete discretion. Zero obligation.
+                </p>
+              </div>
+
+              <div class="pp-zcal-meta" aria-hidden="true">
+                <span class="pp-zcal-meta__item"><span class="pp-zcal-meta__dot"></span>Opens in a new private tab</span>
+                <span class="pp-zcal-meta__item"><span class="pp-zcal-meta__dot"></span>Instant calendar invite</span>
+                <span class="pp-zcal-meta__item"><span class="pp-zcal-meta__dot"></span>Zero sales staff</span>
+              </div>
             </div>
           </div>
         </div>
