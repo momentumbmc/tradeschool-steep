@@ -15,6 +15,1274 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Newsreader:opsz,wght@6..72,400&display=swap">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Scoped Steep Editorial Styles: The Skipped Core (index.html only; global stylesheets untouched) -->
+  <style>
+    #skipped-core {
+      position: relative;
+      background:
+        radial-gradient(68% 34% at 50% 0%, rgba(211, 227, 252, 0.22) 0%, rgba(250, 250, 251, 0) 70%),
+        linear-gradient(180deg, #ffffff 0%, #fafafb 42%, #ffffff 100%);
+      border-top: 1px solid var(--color-rule);
+      border-bottom: 1px solid var(--color-rule);
+      overflow-x: clip;
+    }
+
+    #skipped-core .sc-pill {
+      cursor: default;
+      text-align: center;
+      font-size: clamp(11px, 1.2vw, 13.5px);
+    }
+
+    #skipped-core .sc-pill:hover {
+      background: rgba(20, 22, 25, 0.045);
+      border-color: rgba(20, 22, 25, 0.08);
+    }
+
+    /* ================================================================
+       ACT I: OPENING HOOK + "THE STEP-SIX ILLUSION" ARCHITECTURAL X-RAY
+       ================================================================ */
+    #skipped-core .sc-hook-grid {
+      margin-top: clamp(36px, 4.8vw, 60px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+      gap: clamp(22px, 3.2vw, 44px);
+      align-items: center;
+    }
+
+    #skipped-core .sc-hook-story {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    #skipped-core .sc-hook-story__lead {
+      font-size: clamp(16.5px, 1.38vw, 18px);
+      line-height: 1.66;
+      color: var(--color-ink);
+    }
+
+    #skipped-core .sc-question-card {
+      position: relative;
+      background: linear-gradient(135deg, #f6f3fc 0%, #ffffff 100%);
+      border: 1px solid rgba(77, 47, 135, 0.18);
+      border-radius: clamp(18px, 2vw, 24px);
+      padding: clamp(22px, 2.8vw, 32px);
+      box-shadow: 0 18px 36px -24px rgba(77, 47, 135, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #skipped-core .sc-question-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 20px;
+      bottom: 20px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: var(--color-editorial-purple);
+    }
+
+    #skipped-core .sc-question-lead {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(22px, 2.2vw, 29px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--color-editorial-purple);
+    }
+
+    #skipped-core .sc-question-body {
+      font-size: clamp(15.5px, 1.25vw, 16.5px);
+      line-height: 1.64;
+      color: var(--color-ink);
+    }
+
+    /* Steep Floating Artifact Window */
+    #skipped-core .sc-artifact-win {
+      background: #ffffff;
+      border: 1px solid rgba(20, 22, 25, 0.08);
+      border-radius: clamp(20px, 2.2vw, 26px);
+      box-shadow: var(--shadow-artifact-lg);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    #skipped-core .sc-win-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #fafafb;
+      border-bottom: 1px solid var(--color-rule);
+      flex-wrap: wrap;
+    }
+
+    #skipped-core .sc-win-bar__left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    #skipped-core .sc-win-dots {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    #skipped-core .sc-win-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e2e4e8;
+    }
+
+    #skipped-core .sc-win-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-slate);
+      letter-spacing: 0.01em;
+    }
+
+    #skipped-core .sc-win-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--color-peach);
+      color: var(--color-sienna);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    #skipped-core .sc-xray-canvas {
+      padding: clamp(16px, 2.2vw, 24px);
+      background: linear-gradient(180deg, #ffffff 0%, #fafafb 100%);
+    }
+
+    #skipped-core .sc-xray-canvas svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ================================================================
+       ACT II: INTERACTIVE PREDICTION & LIQUIDITY STEEP ANALYTICS STAGE
+       ================================================================ */
+    #skipped-core .sc-liq-wrap {
+      margin-top: clamp(56px, 7vw, 92px);
+    }
+
+    #skipped-core .sc-stage-head {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #skipped-core .sc-subhead {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(27px, 3vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.018em;
+      color: var(--color-ink);
+      text-wrap: balance;
+    }
+
+    #skipped-core .sc-liq-stage {
+      margin-top: clamp(28px, 3.6vw, 44px);
+      background: #f3f4f6;
+      border: 1px solid rgba(20, 22, 25, 0.06);
+      border-radius: clamp(22px, 2.5vw, 30px);
+      padding: clamp(16px, 2.4vw, 32px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(18px, 2.6vw, 30px);
+      align-items: start;
+    }
+
+    #skipped-core .sc-beats {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    #skipped-core .sc-beat {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(20, 22, 25, 0.07);
+      border-radius: 20px;
+      padding: clamp(18px, 2.3vw, 26px) clamp(18px, 2.3vw, 26px) clamp(18px, 2.3vw, 26px) clamp(22px, 2.6vw, 30px);
+      cursor: pointer;
+      transition: background-color 0.28s var(--ease-steep), border-color 0.28s var(--ease-steep), box-shadow 0.32s var(--ease-expo), transform 0.28s var(--ease-spring);
+    }
+
+    #skipped-core .sc-beat::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: transparent;
+      transition: background-color 0.25s var(--ease-steep);
+    }
+
+    #skipped-core .sc-beat:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    #skipped-core .sc-beat.is-active {
+      background: #ffffff;
+      border-color: rgba(20, 22, 25, 0.12);
+      box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.14);
+    }
+
+    #skipped-core .sc-beat[data-beat="1"].is-active::before {
+      background: var(--color-editorial-purple);
+    }
+
+    #skipped-core .sc-beat[data-beat="2"].is-active::before {
+      background: var(--color-sienna);
+    }
+
+    #skipped-core .sc-beat__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    #skipped-core .sc-beat__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      color: var(--color-slate);
+    }
+
+    #skipped-core .sc-beat[data-beat="1"].is-active .sc-beat__tag {
+      color: var(--color-editorial-purple);
+    }
+
+    #skipped-core .sc-beat[data-beat="2"].is-active .sc-beat__tag {
+      color: var(--color-sienna);
+    }
+
+    #skipped-core .sc-beat__cue {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-ash);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 22, 25, 0.045);
+    }
+
+    #skipped-core .sc-beat.is-active .sc-beat__cue {
+      background: var(--color-ink);
+      color: #ffffff;
+    }
+
+    #skipped-core .sc-beat__copy {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #skipped-core .sc-beat__copy p {
+      font-size: 15.25px;
+      line-height: 1.62;
+      color: var(--color-ink-muted);
+      transition: color 0.25s var(--ease-steep);
+    }
+
+    #skipped-core .sc-beat.is-active .sc-beat__copy p {
+      color: var(--color-ink);
+    }
+
+    #skipped-core .sc-beat__copy strong {
+      color: var(--color-ink);
+      font-weight: 600;
+    }
+
+    /* Right Sticky Visual Product Artifact for Liquidity */
+    #skipped-core .sc-liq-visual {
+      position: sticky;
+      top: 86px;
+      min-width: 0;
+    }
+
+    #skipped-core .sc-liq-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(20, 22, 25, 0.055);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+    }
+
+    #skipped-core .sc-liq-tab {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--color-slate);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.2s var(--ease-steep), color 0.2s var(--ease-steep), box-shadow 0.2s;
+    }
+
+    #skipped-core .sc-liq-tab.is-active {
+      background: #ffffff;
+      color: var(--color-ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    #skipped-core .sc-liq-pane {
+      display: none;
+      padding: clamp(16px, 2.2vw, 24px);
+    }
+
+    #skipped-core .sc-liq-pane.is-active {
+      display: block;
+      animation: scRevealPane 0.34s var(--ease-expo);
+    }
+
+    @keyframes scRevealPane {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #skipped-core .sc-liq-pane svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    #skipped-core .sc-liq-readout {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--color-rule);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    #skipped-core .sc-readout-cell {
+      background: var(--color-fog);
+      border: 1px solid var(--color-rule);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    #skipped-core .sc-readout-cell__k {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      color: var(--color-ash);
+      margin-bottom: 3px;
+    }
+
+    #skipped-core .sc-readout-cell__v {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-ink);
+      line-height: 1.35;
+    }
+
+    /* ================================================================
+       ACT III: STEEP OBSIDIAN GLASSMORPHIC "SKIPPED CORE TIMELINE" STAGE
+       ================================================================ */
+    #skipped-core .sc-timeline-intro {
+      margin-top: clamp(64px, 8vw, 104px);
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    #skipped-core .sc-timeline-intro p {
+      font-size: clamp(16px, 1.32vw, 17.5px);
+      line-height: 1.64;
+      color: var(--color-ink-muted);
+    }
+
+    #skipped-core .sc-obsidian-diagram {
+      position: relative;
+      margin-top: clamp(28px, 3.8vw, 48px);
+      background: #141317;
+      color: var(--color-dark-heading);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: clamp(22px, 2.5vw, 30px);
+      padding: clamp(20px, 3vw, 36px) clamp(16px, 2.8vw, 34px) clamp(18px, 2.4vw, 26px);
+      box-shadow: var(--shadow-dark-stage);
+      overflow: hidden;
+    }
+
+    /* Restrained Steep atmospheric bottom sheen + fractal grain */
+    #skipped-core .sc-obsidian-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(56% 52% at 32% 104%, rgba(128, 86, 214, 0.34) 0%, rgba(77, 47, 135, 0.14) 45%, transparent 74%),
+        radial-gradient(42% 46% at 86% 102%, rgba(232, 168, 124, 0.22) 0%, rgba(184, 98, 66, 0.08) 46%, transparent 72%);
+    }
+
+    #skipped-core .sc-obsidian-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Top Interactive Path Lens Switcher Bar */
+    #skipped-core .sc-lens-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #skipped-core .sc-lens-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    #skipped-core .sc-lens-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c4b5fd;
+      flex-shrink: 0;
+    }
+
+    #skipped-core .sc-lens-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    #skipped-core .sc-lens-btn {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.66);
+      transition: background-color 0.22s var(--ease-steep), color 0.22s var(--ease-steep);
+    }
+
+    #skipped-core .sc-lens-btn:hover {
+      color: #ffffff;
+    }
+
+    #skipped-core .sc-lens-btn.is-active {
+      background: #ffffff;
+      color: #121212;
+    }
+
+    /* Shared 3-Row Desktop Grid for exact 0.00px Zone A/B parity */
+    #skipped-core .sc-zones-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 16px;
+      row-gap: 0;
+      align-items: stretch;
+    }
+
+    #skipped-core .sc-zone-col {
+      display: contents;
+    }
+
+    #skipped-core .sc-zone-col--a .sc-pointer-slot { grid-column: 1; grid-row: 1; }
+    #skipped-core .sc-zone-col--a .sc-pointer-stem { grid-column: 1; grid-row: 2; }
+    #skipped-core .sc-zone-col--a .sc-zone-box     { grid-column: 1; grid-row: 3; }
+
+    #skipped-core .sc-zone-col--b .sc-pointer-slot { grid-column: 2; grid-row: 1; }
+    #skipped-core .sc-zone-col--b .sc-pointer-stem { grid-column: 2; grid-row: 2; }
+    #skipped-core .sc-zone-col--b .sc-zone-box     { grid-column: 2; grid-row: 3; }
+
+    #skipped-core .sc-pointer-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+      transition: opacity 0.35s var(--ease-steep);
+    }
+
+    #skipped-core .sc-pointer-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 11px 14px;
+      border-radius: 15px;
+      max-width: 100%;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    #skipped-core .sc-pointer-card--ts {
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+    }
+
+    #skipped-core .sc-pointer-card--conv {
+      background: rgba(251, 225, 209, 0.1);
+      border: 1px solid rgba(251, 225, 209, 0.26);
+    }
+
+    #skipped-core .sc-pointer-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    #skipped-core .sc-pointer-badge--ts {
+      background: #d8efdf;
+      color: #163617;
+    }
+
+    #skipped-core .sc-pointer-badge--conv {
+      background: #fbe1d1;
+      color: #5d2a1a;
+    }
+
+    #skipped-core .sc-pointer-sub {
+      font-size: 12.25px;
+      line-height: 1.42;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Precision SVG Directional Pointer Arrows */
+    #skipped-core .sc-pointer-stem {
+      position: relative;
+      width: 100%;
+      height: 24px;
+      flex-shrink: 0;
+      transition: opacity 0.35s var(--ease-steep);
+    }
+
+    #skipped-core .sc-pointer-stem svg {
+      position: absolute;
+      top: 0;
+      width: 16px;
+      height: 24px;
+      transform: translateX(-50%);
+    }
+
+    #skipped-core .sc-pointer-stem--ts svg {
+      left: calc(10% + 8.4px);
+      color: #d8efdf;
+    }
+
+    #skipped-core .sc-pointer-stem--conv svg {
+      left: calc(25% + 5.25px);
+      color: #fbe1d1;
+    }
+
+    /* Frosted Obsidian Zone Boxes */
+    #skipped-core .sc-zone-box {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      padding: 16px 14px 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: opacity 0.38s var(--ease-steep), border-color 0.38s var(--ease-steep), background-color 0.38s var(--ease-steep);
+    }
+
+    #skipped-core .sc-zone-box--core {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1.5px dashed rgba(196, 181, 253, 0.36);
+    }
+
+    #skipped-core .sc-zone-box--exec {
+      background: rgba(251, 225, 209, 0.065);
+      border: 1.5px solid rgba(251, 225, 209, 0.28);
+    }
+
+    #skipped-core .sc-zone-head {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 4px;
+      min-height: 60px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    #skipped-core .sc-zone-kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    #skipped-core .sc-zone-box--core .sc-zone-kicker {
+      color: #c4b5fd;
+    }
+
+    #skipped-core .sc-zone-box--exec .sc-zone-kicker {
+      color: #f6c6a8;
+    }
+
+    #skipped-core .sc-zone-bracket {
+      font-size: 13px;
+      font-weight: 480;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Interactive Path Lens Modes */
+    #skipped-core .sc-obsidian-diagram[data-lens="conventional"] .sc-zone-col--a .sc-pointer-slot,
+    #skipped-core .sc-obsidian-diagram[data-lens="conventional"] .sc-zone-col--a .sc-pointer-stem {
+      opacity: 0.24;
+    }
+
+    #skipped-core .sc-obsidian-diagram[data-lens="conventional"] .sc-zone-box--core {
+      opacity: 0.32;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    #skipped-core .sc-obsidian-diagram[data-lens="conventional"] .sc-zone-box--exec {
+      border-color: rgba(251, 225, 209, 0.62);
+      background: rgba(251, 225, 209, 0.11);
+    }
+
+    #skipped-core .sc-obsidian-diagram[data-lens="tradeschool"] .sc-zone-col--b .sc-pointer-slot,
+    #skipped-core .sc-obsidian-diagram[data-lens="tradeschool"] .sc-zone-col--b .sc-pointer-stem {
+      opacity: 0.24;
+    }
+
+    #skipped-core .sc-obsidian-diagram[data-lens="tradeschool"] .sc-zone-box--core {
+      border-style: solid;
+      border-color: rgba(216, 239, 223, 0.45);
+      background: rgba(216, 239, 223, 0.06);
+    }
+
+    #skipped-core .sc-obsidian-diagram[data-lens="tradeschool"] .sc-zone-box--exec {
+      border-color: rgba(216, 239, 223, 0.36);
+      background: rgba(216, 239, 223, 0.05);
+    }
+
+    /* 7 Glassmorphic Nodes */
+    #skipped-core .sc-nodes {
+      position: relative;
+      display: grid;
+      gap: 10px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    #skipped-core .sc-nodes--5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    #skipped-core .sc-nodes--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #skipped-core .sc-nodes::before {
+      content: "";
+      position: absolute;
+      top: 21px;
+      height: 2px;
+      z-index: 0;
+    }
+
+    #skipped-core .sc-nodes--5::before {
+      left: 10%;
+      right: 10%;
+      background: linear-gradient(90deg, rgba(216, 239, 223, 0.68), rgba(196, 181, 253, 0.48));
+    }
+
+    #skipped-core .sc-nodes--2::before {
+      left: 25%;
+      right: 25%;
+      background: rgba(251, 225, 209, 0.48);
+    }
+
+    #skipped-core .sc-node {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    #skipped-core .sc-node__top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    #skipped-core .sc-node__badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+      background: #1b1922;
+      transition: transform 0.25s var(--ease-spring), background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    #skipped-core .sc-zone-box--core .sc-node__badge {
+      border: 1.5px solid rgba(196, 181, 253, 0.55);
+      color: #e9e4ff;
+    }
+
+    #skipped-core .sc-node--start-ts .sc-node__badge {
+      background: #d8efdf;
+      border-color: #d8efdf;
+      color: #163617;
+      box-shadow: 0 0 0 4px rgba(216, 239, 223, 0.18);
+    }
+
+    #skipped-core .sc-zone-box--exec .sc-node__badge {
+      border: 1.5px solid rgba(251, 225, 209, 0.55);
+      color: #fbe1d1;
+    }
+
+    #skipped-core .sc-node--start-conv .sc-node__badge {
+      background: #fbe1d1;
+      border-color: #fbe1d1;
+      color: #5d2a1a;
+      box-shadow: 0 0 0 4px rgba(251, 225, 209, 0.18);
+    }
+
+    #skipped-core .sc-node__card {
+      width: 100%;
+      flex: 1;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 13px 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: background-color 0.25s var(--ease-steep), border-color 0.25s var(--ease-steep), transform 0.25s var(--ease-spring);
+    }
+
+    #skipped-core .sc-node:hover .sc-node__card,
+    #skipped-core .sc-node.is-spotlight .sc-node__card {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    #skipped-core .sc-node:hover .sc-node__badge,
+    #skipped-core .sc-node.is-spotlight .sc-node__badge {
+      transform: scale(1.06);
+    }
+
+    #skipped-core .sc-node__icon {
+      width: 24px;
+      height: 24px;
+      color: #c4b5fd;
+      flex-shrink: 0;
+    }
+
+    #skipped-core .sc-node--start-ts .sc-node__icon {
+      color: #d8efdf;
+    }
+
+    #skipped-core .sc-zone-box--exec .sc-node__icon {
+      color: #fbe1d1;
+    }
+
+    #skipped-core .sc-node__title {
+      font-size: 13.5px;
+      font-weight: 560;
+      line-height: 1.28;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    #skipped-core .sc-node__sub {
+      font-size: 12px;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Live Stage Spotlight Bar inside Obsidian Stage */
+    #skipped-core .sc-spotlight-bar {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    #skipped-core .sc-spotlight-bar__stage {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 600;
+      color: #ffffff;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    #skipped-core .sc-spotlight-bar__chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(216, 239, 223, 0.16);
+      color: #d8efdf;
+      white-space: normal;
+      line-height: 1.38;
+      max-width: 100%;
+    }
+
+    #skipped-core .sc-diagram-footnote {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      text-align: center;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* ================================================================
+       ACT III-B: CONNECTED 7-STAGE VERBATIM COMPARISON LEDGER
+       ================================================================ */
+    #skipped-core .sc-table-wrap {
+      margin-top: clamp(24px, 3.2vw, 36px);
+      box-shadow: var(--shadow-artifact);
+    }
+
+    #skipped-core .sc-stage-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: #f3effa;
+      color: var(--color-editorial-purple);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    #skipped-core .sc-row-pivot .sc-stage-pill {
+      background: var(--color-sienna);
+      color: #ffffff;
+    }
+
+    #skipped-core .sc-badge-skip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 22, 25, 0.055);
+      color: var(--color-ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    #skipped-core .sc-badge-start {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--color-peach);
+      color: var(--color-sienna);
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+
+    #skipped-core .sc-badge-ts {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 7px;
+      color: var(--color-forest);
+      font-weight: 500;
+    }
+
+    #skipped-core .sc-badge-ts::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-top: 0.48em;
+      border-radius: 50%;
+      background: var(--color-forest);
+      flex-shrink: 0;
+    }
+
+    #skipped-core .editorial-table tbody tr {
+      transition: background-color 0.25s var(--ease-steep);
+    }
+
+    #skipped-core .editorial-table tbody tr.sc-row-pivot td {
+      background: rgba(251, 225, 209, 0.28);
+    }
+
+    #skipped-core .editorial-table tbody tr.is-synced td {
+      background: rgba(211, 227, 252, 0.32);
+    }
+
+    /* ================================================================
+       ACT IV: UNIT ECONOMICS "AHA" SHOWCASE (DUAL PASTEL + VECTORS)
+       ================================================================ */
+    #skipped-core .sc-econ-wrap {
+      margin-top: clamp(64px, 8vw, 104px);
+    }
+
+    #skipped-core .sc-econ-intro {
+      margin: 16px auto 0;
+      max-width: 680px;
+      font-size: clamp(16.5px, 1.4vw, 18.5px);
+      line-height: 1.6;
+      color: var(--color-ink-muted);
+    }
+
+    #skipped-core .sc-thesis-banner {
+      margin: clamp(28px, 3.6vw, 42px) auto 0;
+      max-width: 960px;
+      padding: clamp(24px, 3.6vw, 42px) clamp(22px, 4vw, 48px);
+      border-radius: clamp(20px, 2.4vw, 28px);
+      background: var(--color-quote-cream);
+      border: 1px solid rgba(93, 42, 26, 0.14);
+      text-align: center;
+      box-shadow: 0 20px 44px -28px rgba(93, 42, 26, 0.22);
+    }
+
+    #skipped-core .sc-thesis-banner p {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(24px, 2.9vw, 38px);
+      line-height: 1.22;
+      letter-spacing: -0.018em;
+      color: var(--color-ink);
+      text-wrap: balance;
+    }
+
+    #skipped-core .sc-thesis-banner strong {
+      font-weight: 400;
+    }
+
+    #skipped-core .sc-econ-cards {
+      margin-top: clamp(20px, 2.8vw, 32px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 2.4vw, 28px);
+      align-items: stretch;
+    }
+
+    #skipped-core .sc-econ-card {
+      border-radius: clamp(22px, 2.4vw, 28px);
+      padding: clamp(24px, 3.2vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 22px;
+      border: 1px solid transparent;
+    }
+
+    #skipped-core .sc-econ-card--deep {
+      background: linear-gradient(160deg, #e8f1fd 0%, #eef7f1 100%);
+      border-color: rgba(25, 65, 104, 0.14);
+      color: var(--color-navy);
+    }
+
+    #skipped-core .sc-econ-card--mass {
+      background: linear-gradient(160deg, #fbe1d1 0%, #fdf2eb 100%);
+      border-color: rgba(93, 42, 26, 0.15);
+      color: var(--color-sienna);
+    }
+
+    #skipped-core .sc-econ-art {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(20, 22, 25, 0.06);
+      border-radius: 18px;
+      padding: 16px 14px;
+    }
+
+    #skipped-core .sc-econ-art svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    #skipped-core .sc-econ-card p {
+      font-size: clamp(15.5px, 1.25vw, 16.5px);
+      line-height: 1.66;
+      color: var(--color-ink);
+    }
+
+    #skipped-core .sc-closing-panel {
+      margin-top: clamp(20px, 2.6vw, 28px);
+      background: #ffffff;
+      border: 1px solid var(--color-rule);
+      border-left: 4px solid var(--color-editorial-purple);
+      border-radius: clamp(18px, 2vw, 24px);
+      padding: clamp(24px, 3.2vw, 38px);
+      box-shadow: var(--shadow-artifact);
+    }
+
+    #skipped-core .sc-closing-panel p {
+      font-size: clamp(16px, 1.32vw, 17.5px);
+      line-height: 1.68;
+      color: var(--color-ink);
+    }
+
+    #skipped-core .sc-cta-block {
+      margin-top: clamp(36px, 4.8vw, 56px);
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    /* ================================================================
+       RESPONSIVE BREAKPOINTS (1080px / 900px / 560px)
+       ================================================================ */
+    @media (max-width: 1080px) {
+      #skipped-core .sc-zones-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 20px;
+      }
+
+      #skipped-core .sc-zone-col {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      #skipped-core .sc-zone-head {
+        min-height: auto;
+      }
+
+      #skipped-core .sc-pointer-slot {
+        margin-bottom: 4px;
+      }
+
+      #skipped-core .sc-pointer-card {
+        width: 100%;
+      }
+
+      #skipped-core .sc-pointer-badge {
+        white-space: normal;
+      }
+
+      #skipped-core .sc-pointer-stem {
+        height: 20px;
+      }
+
+      #skipped-core .sc-pointer-stem--ts svg,
+      #skipped-core .sc-pointer-stem--conv svg {
+        left: 36px;
+      }
+
+      #skipped-core .sc-nodes--5,
+      #skipped-core .sc-nodes--2 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      #skipped-core .sc-nodes::before,
+      #skipped-core .sc-nodes--5::before,
+      #skipped-core .sc-nodes--2::before {
+        display: none;
+      }
+
+      #skipped-core .sc-node {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      #skipped-core .sc-node:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        top: 25px;
+        bottom: -24px;
+        left: 20px;
+        width: 2px;
+        z-index: 0;
+      }
+
+      #skipped-core .sc-zone-box--core .sc-node:not(:last-child)::before {
+        background: rgba(196, 181, 253, 0.36);
+      }
+
+      #skipped-core .sc-zone-box--exec .sc-node:not(:last-child)::before {
+        background: rgba(251, 225, 209, 0.34);
+      }
+
+      #skipped-core .sc-node__top {
+        position: relative;
+        z-index: 2;
+        width: auto;
+        flex-shrink: 0;
+        padding-top: 4px;
+      }
+
+      #skipped-core .sc-node__card {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 14px;
+      }
+
+      #skipped-core .sc-node__text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      #skipped-core .sc-node__title {
+        font-size: 15px;
+      }
+
+      #skipped-core .sc-node__sub {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 920px) {
+      #skipped-core .sc-hook-grid,
+      #skipped-core .sc-liq-stage,
+      #skipped-core .sc-econ-cards {
+        grid-template-columns: 1fr;
+      }
+
+      #skipped-core .sc-liq-visual {
+        position: static;
+      }
+    }
+
+    @media (max-width: 560px) {
+      #skipped-core .sc-stage-head,
+      #skipped-core .sc-timeline-intro,
+      #skipped-core .sc-cta-block,
+      #skipped-core .sc-thesis-banner {
+        text-align: left;
+      }
+
+      #skipped-core .sc-cta-block .hero-steep__reassurance,
+      #skipped-core .sc-cta-block .risk-note {
+        text-align: left;
+        margin-inline: 0;
+      }
+
+      #skipped-core .sc-obsidian-diagram {
+        padding: 18px 14px 16px;
+      }
+
+      #skipped-core .sc-zone-box {
+        padding: 14px 12px 16px;
+      }
+
+      #skipped-core .sc-lens-pills {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4px;
+        border-radius: 16px;
+      }
+
+      #skipped-core .sc-lens-btn {
+        width: 100%;
+        text-align: center;
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      #skipped-core .sc-diagram-footnote {
+        text-align: left;
+        font-size: 13px;
+      }
+
+      #skipped-core .sc-node__badge {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+      }
+
+      #skipped-core .sc-node:not(:last-child)::before {
+        top: 22px;
+        bottom: -22px;
+        left: 17px;
+      }
+
+      #skipped-core .sc-pointer-stem--ts svg,
+      #skipped-core .sc-pointer-stem--conv svg {
+        left: 31px;
+      }
+
+      #skipped-core .sc-liq-readout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #skipped-core * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
   <!-- Schema: EducationalOrganization, LocalBusiness, FAQPage -->
   <script type="application/ld+json">
   {
@@ -405,6 +1673,780 @@
           </article>
         </div>
       </div>
+    </section>
+
+    <!-- ================================================================
+         2B. THE SKIPPED CORE -- Steep Interactive Narrative & Obsidian Timeline
+         ================================================================ -->
+    <section class="section" id="skipped-core" aria-labelledby="skipped-core-heading">
+      <div class="wrap">
+        <!-- ==============================================================
+             ACT I: SECTION HEADER + "THE STEP-SIX ILLUSION" ARCHITECTURAL X-RAY
+             ============================================================== -->
+        <div class="centered-lead centered-lead--wide reveal">
+          <span class="announcement-pill sc-pill">
+            <span class="announcement-pill__dot" aria-hidden="true"></span>
+            <span>The uncomfortable truth about market education</span>
+          </span>
+          <h2 id="skipped-core-heading" class="t-chapter--mid">Almost every stock market course <span class="t-muted-tone">starts at step six.</span></h2>
+        </div>
+
+        <div class="sc-hook-grid reveal">
+          <div class="sc-hook-story">
+            <p class="sc-hook-story__lead">
+              Look closely at how stock market education is packaged across Kerala, India, and most of the world. Day one opens with candlestick shapes. Day two adds an indicator (a math formula drawn from past prices). Day three draws support, resistance, order blocks, or Smart Money Concept zones. By the end of the week, you are handed a predefined strategy and told you have learned the market.
+            </p>
+
+            <div class="sc-question-card">
+              <p class="sc-question-lead">Pause and ask one honest question.</p>
+              <p class="sc-question-body">
+                A strategy is simply a set of rules built by someone who already understood how the market behaves. When an institute hands you those finished rules without teaching you the market underneath them, you are not learning the stock market. You are memorizing someone else's checklist.
+              </p>
+            </div>
+          </div>
+
+          <!-- Steep Floating Artifact Window: Architectural Cutaway of a Step-Six Course -->
+          <div class="sc-artifact-win" role="img"
+            aria-label="Architectural cutaway diagram showing a typical 1-week market course teaching Stage 06 strategies (candlesticks, indicators, order blocks, borrowed strategy) suspended above five hollow skipped foundation floors (Stages 01 to 05).">
+            <div class="sc-win-bar">
+              <div class="sc-win-bar__left">
+                <div class="sc-win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="sc-win-title">Course Structure X-Ray</span>
+              </div>
+              <span class="sc-win-chip">5 Foundation Floors Skipped</span>
+            </div>
+
+            <div class="sc-xray-canvas">
+              <svg viewBox="0 0 460 342" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Suspended Top Floor (Stage 06: Typical 1-Week Course) -->
+                <rect x="12" y="10" width="436" height="94" rx="14" fill="#fbe1d1" fill-opacity="0.62" stroke="#5d2a1a" stroke-opacity="0.28" stroke-width="1.2" />
+                <text x="26" y="31" fill="#5d2a1a" font-family="Inter,sans-serif" font-size="10" font-weight="600" letter-spacing="0.06em">STAGE 06 &middot; WHERE TYPICAL COURSES START (WEEK 1)</text>
+
+                <!-- 4 Connected Sprint Pills -->
+                <rect x="26" y="44" width="90" height="44" rx="9" fill="#ffffff" stroke="#5d2a1a" stroke-opacity="0.2" />
+                <text x="36" y="61" fill="#9497a1" font-family="Inter,sans-serif" font-size="8.5" font-weight="600">DAY 1</text>
+                <text x="36" y="76" fill="#141619" font-family="Inter,sans-serif" font-size="10.5" font-weight="500">Candlesticks</text>
+
+                <path d="M119 66H129" stroke="#5d2a1a" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
+
+                <rect x="132" y="44" width="84" height="44" rx="9" fill="#ffffff" stroke="#5d2a1a" stroke-opacity="0.2" />
+                <text x="142" y="61" fill="#9497a1" font-family="Inter,sans-serif" font-size="8.5" font-weight="600">DAY 2</text>
+                <text x="142" y="76" fill="#141619" font-family="Inter,sans-serif" font-size="10.5" font-weight="500">Indicators</text>
+
+                <path d="M219 66H229" stroke="#5d2a1a" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
+
+                <rect x="232" y="44" width="94" height="44" rx="9" fill="#ffffff" stroke="#5d2a1a" stroke-opacity="0.2" />
+                <text x="242" y="61" fill="#9497a1" font-family="Inter,sans-serif" font-size="8.5" font-weight="600">DAY 3</text>
+                <text x="242" y="76" fill="#141619" font-family="Inter,sans-serif" font-size="10.5" font-weight="500">Order Blocks</text>
+
+                <path d="M329 66H339" stroke="#5d2a1a" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
+
+                <rect x="342" y="44" width="92" height="44" rx="9" fill="#5d2a1a" />
+                <text x="352" y="61" fill="#fbe1d1" font-family="Inter,sans-serif" font-size="8.5" font-weight="600">END OF WEEK</text>
+                <text x="352" y="76" fill="#ffffff" font-family="Inter,sans-serif" font-size="10.5" font-weight="500">Fixed Rules</text>
+
+                <!-- Structural Fracture Line -->
+                <line x1="16" y1="124" x2="444" y2="124" stroke="#5d2a1a" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 4" />
+                <rect x="136" y="113" width="188" height="22" rx="11" fill="#ffffff" stroke="#e7e8ea" />
+                <text x="230" y="127" text-anchor="middle" fill="#5d2a1a" font-family="Inter,sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.05em">NO FOUNDATION UNDERNEATH</text>
+
+                <!-- 5 Hollow Skipped Foundation Floors (05 down to 01) -->
+                <g opacity="0.92">
+                  <rect x="16" y="144" width="428" height="32" rx="8" fill="#faf9fd" stroke="#4d2f87" stroke-opacity="0.28" stroke-dasharray="4 3" />
+                  <text x="30" y="164" fill="#4d2f87" font-family="Inter,sans-serif" font-size="10.5" font-weight="600">05</text>
+                  <text x="54" y="164" fill="#5a606d" font-family="Inter,sans-serif" font-size="11.5" font-weight="500">Data Decoding &amp; Multi-Timeframe Context</text>
+                  <text x="430" y="164" text-anchor="end" fill="#9497a1" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.05em">SKIPPED</text>
+
+                  <rect x="16" y="183" width="428" height="32" rx="8" fill="#faf9fd" stroke="#4d2f87" stroke-opacity="0.28" stroke-dasharray="4 3" />
+                  <text x="30" y="203" fill="#4d2f87" font-family="Inter,sans-serif" font-size="10.5" font-weight="600">04</text>
+                  <text x="54" y="203" fill="#5a606d" font-family="Inter,sans-serif" font-size="11.5" font-weight="500">Order Flow &amp; Institutional Inventory (IAI)</text>
+                  <text x="430" y="203" text-anchor="end" fill="#9497a1" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.05em">SKIPPED</text>
+
+                  <rect x="16" y="222" width="428" height="32" rx="8" fill="#faf9fd" stroke="#4d2f87" stroke-opacity="0.28" stroke-dasharray="4 3" />
+                  <text x="30" y="242" fill="#4d2f87" font-family="Inter,sans-serif" font-size="10.5" font-weight="600">03</text>
+                  <text x="54" y="242" fill="#5a606d" font-family="Inter,sans-serif" font-size="11.5" font-weight="500">Auction Intelligence &amp; Fair Value</text>
+                  <text x="430" y="242" text-anchor="end" fill="#9497a1" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.05em">SKIPPED</text>
+
+                  <rect x="16" y="261" width="428" height="32" rx="8" fill="#faf9fd" stroke="#4d2f87" stroke-opacity="0.28" stroke-dasharray="4 3" />
+                  <text x="30" y="281" fill="#4d2f87" font-family="Inter,sans-serif" font-size="10.5" font-weight="600">02</text>
+                  <text x="54" y="281" fill="#5a606d" font-family="Inter,sans-serif" font-size="11.5" font-weight="500">Exchange Mechanics &amp; Microstructure</text>
+                  <text x="430" y="281" text-anchor="end" fill="#9497a1" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.05em">SKIPPED</text>
+
+                  <rect x="16" y="300" width="428" height="32" rx="8" fill="#f3effa" stroke="#4d2f87" stroke-opacity="0.38" stroke-dasharray="4 3" />
+                  <text x="30" y="320" fill="#4d2f87" font-family="Inter,sans-serif" font-size="10.5" font-weight="600">01</text>
+                  <text x="54" y="320" fill="#141619" font-family="Inter,sans-serif" font-size="11.5" font-weight="500">Market Purpose &amp; Participant Map</text>
+                  <text x="430" y="320" text-anchor="end" fill="#4d2f87" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.05em">SKIPPED</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             ACT II: INTERACTIVE PREDICTION & LIQUIDITY STEEP ANALYTICS STAGE
+             ============================================================== -->
+        <div class="sc-liq-wrap reveal">
+          <div class="sc-stage-head">
+            <h3 class="sc-subhead">The truth nobody tells retail learners <span class="t-muted-tone">about prediction</span></h3>
+          </div>
+
+          <div class="sc-liq-stage">
+            <!-- Left: Two Always-Readable Interactive Narrative Beats -->
+            <div class="sc-beats" role="tablist" aria-label="Explore institutional mechanics and uniform retail footprints">
+              <div class="sc-beat is-active" role="tab" tabindex="0" aria-selected="true" data-beat="1">
+                <div class="sc-beat__meta">
+                  <span class="sc-beat__tag">01 &middot; Institutional Scale &amp; Liquidity</span>
+                  <span class="sc-beat__cue">Viewing graphic</span>
+                </div>
+                <div class="sc-beat__copy">
+                  <p>
+                    Here is a fact every serious market analyst knows: <strong>nobody can predict the market's next move.</strong> Not retail traders, not television experts, and not even the largest financial institutions in the world. If any bank or fund could predict tomorrow's price with certainty, markets would stop functioning overnight. Large institutions take losses regularly too.
+                  </p>
+                  <p>
+                    Their real advantage is never a crystal ball. It is scale and inventory management. Large players move massive capital, which means their daily job is loading (buying) and offloading (selling) huge positions without moving prices too far against themselves. To fill giant orders, they need one thing above everything else: <strong>liquidity</strong> (a deep pool of willing counterparties ready to take the other side of their trade).
+                  </p>
+                </div>
+              </div>
+
+              <div class="sc-beat" role="tab" tabindex="0" aria-selected="false" data-beat="2">
+                <div class="sc-beat__meta">
+                  <span class="sc-beat__tag">02 &middot; Why Uniform Courses Cluster Retail Orders</span>
+                  <span class="sc-beat__cue">Click to inspect</span>
+                </div>
+                <div class="sc-beat__copy">
+                  <p>
+                    Now think about what happens when lakhs of retail learners are all taught the exact same textbook candlesticks, indicator crossovers, support lines, order blocks, and predefined strategies. Millions of people end up placing their entries and stop-loss orders in the exact same obvious price zones.
+                  </p>
+                  <p>
+                    No conspiracy theory is needed to see the result. Uniform strategy education automatically clusters retail orders into predictable pockets of liquidity. Markets do not move on predictions; they move where liquidity sits and where institutional inventory needs to adjust. When you trade a rigid, borrowed rule without reading what is happening underneath, you are not decoding the market. You are stepping blind into an auction where larger participants can already see the crowd's footprints.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Sticky Steep Analytics Artifact Window -->
+            <div class="sc-liq-visual">
+              <div class="sc-artifact-win">
+                <div class="sc-win-bar">
+                  <div class="sc-win-bar__left">
+                    <div class="sc-win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="sc-win-title">Auction Mechanics View</span>
+                  </div>
+                  <div class="sc-liq-tabs" role="tablist" aria-label="Switch auction mechanics diagram">
+                    <button type="button" class="sc-liq-tab is-active" data-liq-tab="1" aria-selected="true">Inventory</button>
+                    <button type="button" class="sc-liq-tab" data-liq-tab="2" aria-selected="false">Liquidity Pocket</button>
+                  </div>
+                </div>
+
+                <!-- Pane 1: Scale & Institutional Inventory -->
+                <div class="sc-liq-pane is-active" data-liq-pane="1">
+                  <svg viewBox="0 0 440 248" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="Diagram illustrating institutional scale and inventory management: large orders split across loading and offloading tranches flowing into a deep liquidity pool of willing counterparties.">
+                    <rect x="6" y="6" width="428" height="236" rx="14" fill="#fafafb" stroke="#e7e8ea" />
+                    <text x="22" y="30" fill="#6f7480" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.06em">INSTITUTIONAL MECHANICS &middot; NOT PREDICTION</text>
+
+                    <!-- Left: Institutional Inventory Stack -->
+                    <rect x="22" y="48" width="144" height="176" rx="12" fill="#ffffff" stroke="#4d2f87" stroke-opacity="0.25" />
+                    <text x="34" y="70" fill="#4d2f87" font-family="Inter,sans-serif" font-size="9.5" font-weight="600">LARGE CAPITAL SCALE</text>
+                    <rect x="34" y="84" width="120" height="32" rx="7" fill="#f3effa" stroke="#4d2f87" stroke-opacity="0.24" />
+                    <text x="44" y="104" fill="#141619" font-family="Inter,sans-serif" font-size="10.5" font-weight="500">Loading (Buying)</text>
+                    <rect x="34" y="126" width="120" height="32" rx="7" fill="#f3effa" stroke="#4d2f87" stroke-opacity="0.24" />
+                    <text x="44" y="146" fill="#141619" font-family="Inter,sans-serif" font-size="10.5" font-weight="500">Offloading (Selling)</text>
+                    <rect x="34" y="168" width="120" height="42" rx="7" fill="#fafafb" stroke="#e7e8ea" />
+                    <text x="44" y="185" fill="#6f7480" font-family="Inter,sans-serif" font-size="9" font-weight="500">Filled in tranches so</text>
+                    <text x="44" y="199" fill="#6f7480" font-family="Inter,sans-serif" font-size="9" font-weight="500">price stays controlled</text>
+
+                    <!-- Clean Flow Connectors -->
+                    <path d="M168 100 C 198 100, 206 108, 234 108" stroke="#4d2f87" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M229 103 L236 108 L229 113" stroke="#4d2f87" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M168 142 C 198 142, 206 154, 234 154" stroke="#194168" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M229 149 L236 154 L229 159" stroke="#194168" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <!-- Right: Deep Liquidity Pool -->
+                    <rect x="242" y="48" width="176" height="176" rx="12" fill="#d3e3fc" fill-opacity="0.48" stroke="#194168" stroke-opacity="0.28" />
+                    <text x="256" y="70" fill="#194168" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.04em">LIQUIDITY POOL</text>
+                    <text x="256" y="85" fill="#194168" font-family="Inter,sans-serif" font-size="10.5" opacity="0.82">Willing Counterparties</text>
+
+                    <!-- Order Depth Bars -->
+                    <rect x="256" y="100" width="146" height="18" rx="5" fill="#ffffff" fill-opacity="0.9" />
+                    <rect x="256" y="100" width="114" height="18" rx="5" fill="#194168" fill-opacity="0.18" />
+                    <rect x="256" y="126" width="146" height="18" rx="5" fill="#ffffff" fill-opacity="0.9" />
+                    <rect x="256" y="126" width="136" height="18" rx="5" fill="#4d2f87" fill-opacity="0.22" />
+                    <rect x="256" y="152" width="146" height="18" rx="5" fill="#ffffff" fill-opacity="0.9" />
+                    <rect x="256" y="152" width="124" height="18" rx="5" fill="#194168" fill-opacity="0.18" />
+                    <rect x="256" y="178" width="146" height="18" rx="5" fill="#ffffff" fill-opacity="0.9" />
+                    <rect x="256" y="178" width="96" height="18" rx="5" fill="#1f4720" fill-opacity="0.18" />
+                    <text x="256" y="212" fill="#194168" font-family="Inter,sans-serif" font-size="9.2" font-weight="500">Required to take the other side</text>
+                  </svg>
+
+                  <div class="sc-liq-readout">
+                    <div class="sc-readout-cell">
+                      <span class="sc-readout-cell__k">Crystal Ball</span>
+                      <span class="sc-readout-cell__v">Nobody predicts the next move</span>
+                    </div>
+                    <div class="sc-readout-cell">
+                      <span class="sc-readout-cell__k">Real Advantage</span>
+                      <span class="sc-readout-cell__v">Scale, inventory &amp; liquidity</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pane 2: Uniform Strategy Retail Liquidity Clustering -->
+                <div class="sc-liq-pane" data-liq-pane="2">
+                  <svg viewBox="0 0 440 248" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="Diagram illustrating how uniform textbook strategy courses funnel candlesticks, indicator crossovers, and order block rules into predictable pockets of retail entries and stop-loss liquidity.">
+                    <rect x="6" y="6" width="428" height="236" rx="14" fill="#fafafb" stroke="#e7e8ea" />
+                    <text x="22" y="30" fill="#5d2a1a" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.06em">CROWD FOOTPRINTS &middot; UNIFORM STRATEGY EFFECT</text>
+
+                    <!-- Left: 3 Uniform Retail Education Inputs -->
+                    <rect x="22" y="50" width="148" height="40" rx="9" fill="#ffffff" stroke="#e7e8ea" />
+                    <text x="34" y="67" fill="#9497a1" font-family="Inter,sans-serif" font-size="8.5" font-weight="600">SAME TEXTBOOK</text>
+                    <text x="34" y="81" fill="#141619" font-family="Inter,sans-serif" font-size="11" font-weight="500">Candlestick Shapes</text>
+
+                    <rect x="22" y="106" width="148" height="40" rx="9" fill="#ffffff" stroke="#e7e8ea" />
+                    <text x="34" y="123" fill="#9497a1" font-family="Inter,sans-serif" font-size="8.5" font-weight="600">SAME FORMULA</text>
+                    <text x="34" y="137" fill="#141619" font-family="Inter,sans-serif" font-size="11" font-weight="500">Indicator Crossovers</text>
+
+                    <rect x="22" y="162" width="148" height="40" rx="9" fill="#ffffff" stroke="#e7e8ea" />
+                    <text x="34" y="179" fill="#9497a1" font-family="Inter,sans-serif" font-size="8.5" font-weight="600">SAME ZONES</text>
+                    <text x="34" y="193" fill="#141619" font-family="Inter,sans-serif" font-size="11" font-weight="500">Support &amp; Order Blocks</text>
+
+                    <!-- Converging Curves into Single Obvious Zone -->
+                    <path d="M172 70 C 206 70, 206 116, 238 116" stroke="#5d2a1a" stroke-opacity="0.55" stroke-width="1.6" />
+                    <path d="M172 126 C 202 126, 210 126, 238 126" stroke="#5d2a1a" stroke-opacity="0.72" stroke-width="1.8" />
+                    <path d="M172 182 C 206 182, 206 136, 238 136" stroke="#5d2a1a" stroke-opacity="0.55" stroke-width="1.6" />
+
+                    <!-- Right: Clustered Retail Liquidity Pocket -->
+                    <rect x="242" y="54" width="176" height="148" rx="14" fill="#fbe1d1" fill-opacity="0.62" stroke="#5d2a1a" stroke-opacity="0.34" stroke-width="1.4" />
+                    <text x="256" y="76" fill="#5d2a1a" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.04em">CLUSTERED POCKET</text>
+                    <text x="256" y="92" fill="#5d2a1a" font-family="Inter,sans-serif" font-size="10.5">Obvious Entries &amp; Stops</text>
+
+                    <!-- Clustered Retail Order Dots -->
+                    <g fill="#5d2a1a" fill-opacity="0.72">
+                      <circle cx="268" cy="116" r="4" /><circle cx="284" cy="114" r="4" /><circle cx="300" cy="118" r="4" /><circle cx="316" cy="115" r="4" /><circle cx="332" cy="118" r="4" /><circle cx="348" cy="114" r="4" /><circle cx="364" cy="117" r="4" /><circle cx="380" cy="115" r="4" /><circle cx="394" cy="118" r="4" />
+                      <circle cx="274" cy="132" r="4" /><circle cx="292" cy="130" r="4" /><circle cx="308" cy="133" r="4" /><circle cx="324" cy="131" r="4" /><circle cx="340" cy="134" r="4" /><circle cx="356" cy="130" r="4" /><circle cx="372" cy="133" r="4" /><circle cx="388" cy="131" r="4" />
+                    </g>
+
+                    <!-- Institutional Inventory Adjustment Band -->
+                    <rect x="254" y="152" width="152" height="36" rx="8" fill="#141619" />
+                    <text x="330" y="168" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="9.2" font-weight="600">LARGE INVENTORY ADJUSTS</text>
+                    <text x="330" y="181" text-anchor="middle" fill="#d3e3fc" font-family="Inter,sans-serif" font-size="8.8">Where liquidity sits, not predictions</text>
+
+                    <text x="22" y="226" fill="#6f7480" font-family="Inter,sans-serif" font-size="9.2">Educational structural illustration &middot; Zero conspiracy theory</text>
+                  </svg>
+
+                  <div class="sc-liq-readout">
+                    <div class="sc-readout-cell">
+                      <span class="sc-readout-cell__k">What Happens</span>
+                      <span class="sc-readout-cell__v">Millions place stops in identical zones</span>
+                    </div>
+                    <div class="sc-readout-cell">
+                      <span class="sc-readout-cell__k">Real Market Driver</span>
+                      <span class="sc-readout-cell__v">Liquidity &amp; inventory adjustment</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             ACT III: STEEP OBSIDIAN GLASSMORPHIC "SKIPPED CORE TIMELINE"
+             ============================================================== -->
+        <div class="sc-timeline-intro reveal">
+          <h3 class="sc-subhead">What real stock market education actually looks like <span class="t-muted-tone">(and what gets skipped)</span></h3>
+          <p class="mt-20">
+            Genuine market literacy is not a weekend strategy hack. Like medicine or engineering, real market education follows a clear, seven-stage progression from how an exchange physically operates to decoding live data bit by bit without predicting anything.
+          </p>
+          <p class="mt-12" style="color:var(--color-ink);font-weight:450;">
+            Look at the complete timeline below, and notice exactly where TRADE SCHOOL starts versus where conventional courses start.
+          </p>
+        </div>
+
+        <!-- Steep Obsidian Stage: Interactive 7-Node Timeline -->
+        <figure class="sc-obsidian-diagram reveal" id="sc-timeline-stage" data-lens="both" role="figure"
+          aria-label="Seven-stage stock market education timeline comparing TRADE SCHOOL, which starts at Stage 01 (Market Purpose, Microstructure, Auction Intelligence, Institutional Inventory, and Data Decoding), against conventional strategy courses that skip the first five stages and start directly at Stage 06 (Planning and Borrowed Setups).">
+          <figcaption class="sr-only">
+            Seven-stage stock market education timeline comparing TRADE SCHOOL, which starts at Stage 01 (Market Purpose, Microstructure, Auction Intelligence, Institutional Inventory, and Data Decoding), against conventional strategy courses that skip the first five stages and start directly at Stage 06 (Planning and Borrowed Setups).
+          </figcaption>
+
+          <div class="dark-grain" aria-hidden="true"></div>
+          <div class="sc-obsidian-glow" aria-hidden="true"></div>
+
+          <div class="sc-obsidian-inner">
+            <!-- Top Interactive Path Lens Switcher -->
+            <div class="sc-lens-bar">
+              <span class="sc-lens-label">
+                <span class="sc-lens-dot" aria-hidden="true"></span>
+                <span>Seven-Stage Progression &middot; Click any stage to inspect</span>
+              </span>
+              <div class="sc-lens-pills" role="group" aria-label="Highlight curriculum starting path">
+                <button type="button" class="sc-lens-btn is-active" data-sc-lens="both" aria-pressed="true">Compare Both</button>
+                <button type="button" class="sc-lens-btn" data-sc-lens="tradeschool" aria-pressed="false">TRADE SCHOOL (01 to 07)</button>
+                <button type="button" class="sc-lens-btn" data-sc-lens="conventional" aria-pressed="false">Conventional (Starts at 06)</button>
+              </div>
+            </div>
+
+            <div class="sc-zones-grid">
+              <!-- ZONE A: Nodes 01 to 05 -->
+              <div class="sc-zone-col sc-zone-col--a">
+                <!-- Pointer 1: Anchored dead-center over Node 01 -->
+                <div class="sc-pointer-slot">
+                  <div class="sc-pointer-card sc-pointer-card--ts">
+                    <span class="sc-pointer-badge sc-pointer-badge--ts">TRADE SCHOOL STARTS HERE</span>
+                    <span class="sc-pointer-sub">Complete foundation &rarr; Independent market decoding (Live 1-on-1 in Malayalam)</span>
+                  </div>
+                </div>
+                <div class="sc-pointer-stem sc-pointer-stem--ts" aria-hidden="true">
+                  <svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="0" x2="8" y2="20" />
+                    <path d="M3 15L8 21L13 15" />
+                  </svg>
+                </div>
+
+                <div class="sc-zone-box sc-zone-box--core">
+                  <div class="sc-zone-head">
+                    <span class="sc-zone-kicker">THE ANALYTICAL CORE: SKIPPED BY CONVENTIONAL COURSES</span>
+                    <span class="sc-zone-bracket">Stages 01 to 05: The Real Market Core (Skipped by 99% of Strategy Courses)</span>
+                  </div>
+
+                  <div class="sc-nodes sc-nodes--5" role="list" aria-label="Stages 01 to 05: The Real Market Core">
+                    <!-- Node 01 -->
+                    <div class="sc-node sc-node--start-ts is-spotlight" role="listitem" tabindex="0" data-stage-node="1">
+                      <div class="sc-node__top">
+                        <span class="sc-node__badge">01</span>
+                      </div>
+                      <div class="sc-node__card">
+                        <svg class="sc-node__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="3" />
+                          <circle cx="5" cy="6" r="2" />
+                          <circle cx="19" cy="6" r="2" />
+                          <circle cx="5" cy="18" r="2" />
+                          <circle cx="19" cy="18" r="2" />
+                          <line x1="9.6" y1="10" x2="6.6" y2="7.4" />
+                          <line x1="14.4" y1="10" x2="17.4" y2="7.4" />
+                          <line x1="9.6" y1="14" x2="6.6" y2="16.6" />
+                          <line x1="14.4" y1="14" x2="17.4" y2="16.6" />
+                        </svg>
+                        <div class="sc-node__text">
+                          <div class="sc-node__title">Why Markets Exist</div>
+                          <div class="sc-node__sub">Purpose &amp; Participants</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Node 02 -->
+                    <div class="sc-node" role="listitem" tabindex="0" data-stage-node="2">
+                      <div class="sc-node__top">
+                        <span class="sc-node__badge">02</span>
+                      </div>
+                      <div class="sc-node__card">
+                        <svg class="sc-node__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="4" y1="6" x2="14" y2="6" />
+                          <line x1="4" y1="10" x2="11" y2="10" />
+                          <line x1="3" y1="12" x2="21" y2="12" stroke-dasharray="2 2.5" opacity="0.55" />
+                          <line x1="10" y1="14" x2="20" y2="14" />
+                          <line x1="13" y1="18" x2="20" y2="18" />
+                          <circle cx="17" cy="6" r="1.5" fill="currentColor" stroke="none" />
+                          <circle cx="7" cy="18" r="1.5" fill="currentColor" stroke="none" />
+                        </svg>
+                        <div class="sc-node__text">
+                          <div class="sc-node__title">Microstructure</div>
+                          <div class="sc-node__sub">Exchange &amp; Order Book</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Node 03 -->
+                    <div class="sc-node" role="listitem" tabindex="0" data-stage-node="3">
+                      <div class="sc-node__top">
+                        <span class="sc-node__badge">03</span>
+                      </div>
+                      <div class="sc-node__card">
+                        <svg class="sc-node__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="4" y1="4" x2="4" y2="20" />
+                          <path d="M4 6 C 9 6, 10 8, 15 9.5 C 20 11, 20 13, 15 14.5 C 10 16, 9 18, 4 18" />
+                          <line x1="4" y1="12" x2="18.5" y2="12" stroke-dasharray="2 2" opacity="0.7" />
+                        </svg>
+                        <div class="sc-node__text">
+                          <div class="sc-node__title">Auction Intelligence</div>
+                          <div class="sc-node__sub">Value &amp; Acceptance</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Node 04 -->
+                    <div class="sc-node" role="listitem" tabindex="0" data-stage-node="4">
+                      <div class="sc-node__top">
+                        <span class="sc-node__badge">04</span>
+                      </div>
+                      <div class="sc-node__card">
+                        <svg class="sc-node__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="3.5" y="14" width="17" height="5.5" rx="2" />
+                          <path d="M7 9.5L10 6.5L13 9.5" />
+                          <line x1="10" y1="6.5" x2="10" y2="14" />
+                          <path d="M14 10.5L17 13.5L20 10.5" />
+                          <line x1="17" y1="4.5" x2="17" y2="13.5" />
+                        </svg>
+                        <div class="sc-node__text">
+                          <div class="sc-node__title">Order Flow &amp; IAI</div>
+                          <div class="sc-node__sub">Institutional Inventory</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Node 05 -->
+                    <div class="sc-node" role="listitem" tabindex="0" data-stage-node="5">
+                      <div class="sc-node__top">
+                        <span class="sc-node__badge">05</span>
+                      </div>
+                      <div class="sc-node__card">
+                        <svg class="sc-node__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polygon points="12,3.5 20.5,8 12,12.5 3.5,8" />
+                          <polyline points="3.5,12.5 12,17 20.5,12.5" />
+                          <polyline points="3.5,16.5 12,21 20.5,16.5" />
+                        </svg>
+                        <div class="sc-node__text">
+                          <div class="sc-node__title">Data Decoding</div>
+                          <div class="sc-node__sub">Multi-Timeframe Evidence</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ZONE B: Nodes 06 to 07 -->
+              <div class="sc-zone-col sc-zone-col--b">
+                <!-- Pointer 2: Anchored dead-center over Node 06 -->
+                <div class="sc-pointer-slot">
+                  <div class="sc-pointer-card sc-pointer-card--conv">
+                    <span class="sc-pointer-badge sc-pointer-badge--conv">CONVENTIONAL COURSES START HERE</span>
+                    <span class="sc-pointer-sub">Candlesticks, indicators, order blocks &amp; borrowed setups (Stages 01 to 05 skipped)</span>
+                  </div>
+                </div>
+                <div class="sc-pointer-stem sc-pointer-stem--conv" aria-hidden="true">
+                  <svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="0" x2="8" y2="20" />
+                    <path d="M3 15L8 21L13 15" />
+                  </svg>
+                </div>
+
+                <div class="sc-zone-box sc-zone-box--exec">
+                  <div class="sc-zone-head">
+                    <span class="sc-zone-kicker">PLANNING, STRATEGY &amp; EXECUTION</span>
+                    <span class="sc-zone-bracket">Stages 06 to 07</span>
+                  </div>
+
+                  <div class="sc-nodes sc-nodes--2" role="list" aria-label="Stages 06 to 07: Planning, Strategy and Execution">
+                    <!-- Node 06 -->
+                    <div class="sc-node sc-node--start-conv" role="listitem" tabindex="0" data-stage-node="6">
+                      <div class="sc-node__top">
+                        <span class="sc-node__badge">06</span>
+                      </div>
+                      <div class="sc-node__card">
+                        <svg class="sc-node__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="6" cy="6" r="2.2" />
+                          <circle cx="18" cy="10" r="2.2" />
+                          <circle cx="18" cy="18" r="2.2" />
+                          <path d="M8.2 6H12V10H15.8" />
+                          <path d="M12 10V18H15.8" />
+                        </svg>
+                        <div class="sc-node__text">
+                          <div class="sc-node__title">Planning &amp; Strategy</div>
+                          <div class="sc-node__sub">Conditional Rules &amp; Risk</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Node 07 -->
+                    <div class="sc-node" role="listitem" tabindex="0" data-stage-node="7">
+                      <div class="sc-node__top">
+                        <span class="sc-node__badge">07</span>
+                      </div>
+                      <div class="sc-node__card">
+                        <svg class="sc-node__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="4.5" y="3.5" width="15" height="17" rx="2.5" />
+                          <line x1="8.5" y1="8.5" x2="15.5" y2="8.5" />
+                          <line x1="8.5" y1="12.5" x2="13.5" y2="12.5" />
+                          <path d="M8.5 16.5L10.3 18L13.8 14.8" />
+                        </svg>
+                        <div class="sc-node__text">
+                          <div class="sc-node__title">Execution &amp; Research</div>
+                          <div class="sc-node__sub">Practice, Journal &amp; Mastery</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Synced Stage Quick-Readout Strip -->
+            <div class="sc-spotlight-bar" id="sc-spotlight-bar" aria-live="polite">
+              <span class="sc-spotlight-bar__stage">
+                <span id="sc-spot-stage">Stage 01</span>
+                <span class="sc-spotlight-bar__chip" id="sc-spot-status">TRADE SCHOOL: Taught from foundation &middot; Conventional: Skipped</span>
+              </span>
+              <span id="sc-spot-desc">Market purpose &amp; participant map: why financial markets exist, who participates (retail, HNIs, mutual funds, FIIs, market makers), and what each side is trying to achieve</span>
+            </div>
+
+            <!-- Bottom Structural Footnote Strip -->
+            <p class="sc-diagram-footnote">
+              Why do mass-market academies skip Stages 01 to 05? Teaching deep market decoding one-on-one is not scalable in a batch business model.
+            </p>
+          </div>
+        </figure>
+
+        <!-- Connected 7-Stage Comparison Ledger (100% Verbatim Table) -->
+        <div class="table-scroll sc-table-wrap reveal">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th style="width:10%;">Stage</th>
+                <th style="width:43%;">What genuine market education builds</th>
+                <th style="width:22%;">Conventional courses</th>
+                <th style="width:25%;">TRADE SCHOOL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-stage-row="1">
+                <td data-label="Stage"><span class="sc-stage-pill">Stage 01</span></td>
+                <td data-label="What genuine market education builds">Market purpose &amp; participant map: why financial markets exist, who participates (retail, HNIs, mutual funds, FIIs, market makers), and what each side is trying to achieve</td>
+                <td data-label="Conventional courses"><span class="sc-badge-skip">Skipped</span></td>
+                <td data-label="TRADE SCHOOL"><span class="sc-badge-ts">Taught from foundation</span></td>
+              </tr>
+              <tr data-stage-row="2">
+                <td data-label="Stage"><span class="sc-stage-pill">Stage 02</span></td>
+                <td data-label="What genuine market education builds">Exchange mechanics &amp; market microstructure: how matching engines pair orders, bid-ask spreads, order-book queues, and how price physically moves one tick at a time</td>
+                <td data-label="Conventional courses"><span class="sc-badge-skip">Skipped</span></td>
+                <td data-label="TRADE SCHOOL"><span class="sc-badge-ts">Taught in full depth</span></td>
+              </tr>
+              <tr data-stage-row="3">
+                <td data-label="Stage"><span class="sc-stage-pill">Stage 03</span></td>
+                <td data-label="What genuine market education builds">Auction intelligence &amp; fair value: reading price as a continuous live auction of balance, imbalance, acceptance, and rejection rather than static chart shapes</td>
+                <td data-label="Conventional courses"><span class="sc-badge-skip">Skipped</span></td>
+                <td data-label="TRADE SCHOOL"><span class="sc-badge-ts">Taught in full depth</span></td>
+              </tr>
+              <tr data-stage-row="4">
+                <td data-label="Stage"><span class="sc-stage-pill">Stage 04</span></td>
+                <td data-label="What genuine market education builds">Order flow &amp; Institutional Activity and Inventory (IAI): reading volume, absorption, trapped participants, and how large players load or offload inventory across liquidity pools</td>
+                <td data-label="Conventional courses"><span class="sc-badge-skip">Skipped</span></td>
+                <td data-label="TRADE SCHOOL"><span class="sc-badge-ts">Taught in full depth</span></td>
+              </tr>
+              <tr data-stage-row="5">
+                <td data-label="Stage"><span class="sc-stage-pill">Stage 05</span></td>
+                <td data-label="What genuine market education builds">Data decoding &amp; multi-timeframe context: connecting macro capital flows, higher-timeframe structure, and live session evidence to decode what is happening bit by bit without predicting</td>
+                <td data-label="Conventional courses"><span class="sc-badge-skip">Skipped</span></td>
+                <td data-label="TRADE SCHOOL"><span class="sc-badge-ts">Taught in full depth</span></td>
+              </tr>
+              <tr class="sc-row-pivot" data-stage-row="6">
+                <td data-label="Stage"><span class="sc-stage-pill">Stage 06</span></td>
+                <td data-label="What genuine market education builds">Conditional planning &amp; strategy design: building risk-first conditional rules tailored to your own analysis, with clear proof of what invalidates your view</td>
+                <td data-label="Conventional courses"><span class="sc-badge-start"><strong>Most courses start right here (with borrowed setups)</strong></span></td>
+                <td data-label="TRADE SCHOOL"><span class="sc-badge-ts">Taught only after Stages 01 to 05</span></td>
+              </tr>
+              <tr data-stage-row="7">
+                <td data-label="Stage"><span class="sc-stage-pill">Stage 07</span></td>
+                <td data-label="What genuine market education builds">Disciplined execution &amp; independent research: position sizing, paper-trading journal reviews, calm decision quality, and testing your own hypotheses as markets change</td>
+                <td data-label="Conventional courses">Rushed into live clicking</td>
+                <td data-label="TRADE SCHOOL"><span class="sc-badge-ts">Paced to genuine competence</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ==============================================================
+             ACT IV: UNIT ECONOMICS "AHA" SHOWCASE (DUAL PASTEL + VECTORS)
+             ============================================================== -->
+        <div class="sc-econ-wrap reveal">
+          <div class="sc-stage-head">
+            <h3 class="sc-subhead">Why conventional institutes skip <span class="t-muted-tone">stages one through five</span></h3>
+            <p class="sc-econ-intro">
+              The reason most institutes jump straight to candlesticks, indicators, and predefined strategies is simple economics, not an accident.
+            </p>
+          </div>
+
+          <div class="sc-thesis-banner">
+            <p><strong>Teaching real market education is not financially viable in a mass-market business model.</strong></p>
+          </div>
+
+          <div class="sc-econ-cards">
+            <!-- Left Steep Sky/Mint Pastel Card: 1-on-1 Practitioner Depth -->
+            <article class="sc-econ-card sc-econ-card--deep">
+              <div class="sc-econ-art" aria-hidden="true">
+                <svg viewBox="0 0 380 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Live 1-on-1 Mentor <-> Learner Dialogue -->
+                  <circle cx="84" cy="34" r="18" fill="#ffffff" stroke="#194168" stroke-width="1.6" />
+                  <text x="84" y="37" text-anchor="middle" fill="#194168" font-family="Inter,sans-serif" font-size="9" font-weight="600">10+ YR</text>
+                  <text x="84" y="64" text-anchor="middle" fill="#194168" font-family="Inter,sans-serif" font-size="9.5" font-weight="500">Senior Mentor</text>
+
+                  <path d="M108 30 C 154 18, 226 18, 272 30" stroke="#4d2f87" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M266 25 L273 30 L266 34" stroke="#4d2f87" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M272 39 C 226 51, 154 51, 108 39" stroke="#1f4720" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M114 34 L107 39 L114 43" stroke="#1f4720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="190" y="37" text-anchor="middle" fill="#4d2f87" font-family="Inter,sans-serif" font-size="9.2" font-weight="600">LIVE 1-ON-1 DIALOGUE</text>
+
+                  <circle cx="296" cy="34" r="18" fill="#ffffff" stroke="#1f4720" stroke-width="1.6" />
+                  <text x="296" y="37" text-anchor="middle" fill="#1f4720" font-family="Inter,sans-serif" font-size="9" font-weight="600">1 : 1</text>
+                  <text x="296" y="64" text-anchor="middle" fill="#1f4720" font-family="Inter,sans-serif" font-size="9.5" font-weight="500">One Learner</text>
+
+                  <!-- 5 Deep Foundation Pillars -->
+                  <rect x="46" y="80" width="52" height="22" rx="6" fill="#ffffff" stroke="#4d2f87" stroke-opacity="0.32" />
+                  <text x="72" y="94" text-anchor="middle" fill="#4d2f87" font-family="Inter,sans-serif" font-size="9.5" font-weight="600">01</text>
+                  <rect x="105" y="80" width="52" height="22" rx="6" fill="#ffffff" stroke="#4d2f87" stroke-opacity="0.32" />
+                  <text x="131" y="94" text-anchor="middle" fill="#4d2f87" font-family="Inter,sans-serif" font-size="9.5" font-weight="600">02</text>
+                  <rect x="164" y="80" width="52" height="22" rx="6" fill="#ffffff" stroke="#4d2f87" stroke-opacity="0.32" />
+                  <text x="190" y="94" text-anchor="middle" fill="#4d2f87" font-family="Inter,sans-serif" font-size="9.5" font-weight="600">03</text>
+                  <rect x="223" y="80" width="52" height="22" rx="6" fill="#ffffff" stroke="#4d2f87" stroke-opacity="0.32" />
+                  <text x="249" y="94" text-anchor="middle" fill="#4d2f87" font-family="Inter,sans-serif" font-size="9.5" font-weight="600">04</text>
+                  <rect x="282" y="80" width="52" height="22" rx="6" fill="#ffffff" stroke="#4d2f87" stroke-opacity="0.32" />
+                  <text x="308" y="94" text-anchor="middle" fill="#4d2f87" font-family="Inter,sans-serif" font-size="9.5" font-weight="600">05</text>
+                </svg>
+              </div>
+              <p>
+                Teaching Stages 01 through 05 properly requires senior practitioners with over a decade of real market experience, live one-on-one dialogue in your native language, months of patient questioning, and tiny student numbers. You cannot compress microstructure, auction intelligence, institutional inventory, and data decoding into a cheap recorded video bundle, a weekend workshop, or a 100-student batch run by junior trainers.
+              </p>
+            </article>
+
+            <!-- Right Steep Peach Pastel Card: Mass-Market Strategy Factory -->
+            <article class="sc-econ-card sc-econ-card--mass">
+              <div class="sc-econ-art" aria-hidden="true">
+                <svg viewBox="0 0 380 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- 1 Pre-Packaged Box Broadcasting to Mass Crowd Grid -->
+                  <rect x="24" y="28" width="112" height="54" rx="10" fill="#ffffff" stroke="#5d2a1a" stroke-width="1.5" />
+                  <text x="80" y="51" text-anchor="middle" fill="#5d2a1a" font-family="Inter,sans-serif" font-size="9.5" font-weight="600">PRE-PACKAGED</text>
+                  <text x="80" y="66" text-anchor="middle" fill="#5d2a1a" font-family="Inter,sans-serif" font-size="9.5">Strategy Script</text>
+
+                  <!-- One-way broadcast fan lines -->
+                  <path d="M138 44 L212 24" stroke="#5d2a1a" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="3 3" />
+                  <path d="M138 55 L212 55" stroke="#5d2a1a" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <path d="M138 66 L212 86" stroke="#5d2a1a" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="3 3" />
+
+                  <!-- Identical 100-Student Batch Crowd Grid -->
+                  <rect x="218" y="14" width="138" height="84" rx="10" fill="#ffffff" fill-opacity="0.72" stroke="#5d2a1a" stroke-opacity="0.22" />
+                  <g fill="#5d2a1a" fill-opacity="0.58">
+                    <circle cx="236" cy="30" r="3.5" /><circle cx="254" cy="30" r="3.5" /><circle cx="272" cy="30" r="3.5" /><circle cx="290" cy="30" r="3.5" /><circle cx="308" cy="30" r="3.5" /><circle cx="326" cy="30" r="3.5" /><circle cx="342" cy="30" r="3.5" />
+                    <circle cx="236" cy="46" r="3.5" /><circle cx="254" cy="46" r="3.5" /><circle cx="272" cy="46" r="3.5" /><circle cx="290" cy="46" r="3.5" /><circle cx="308" cy="46" r="3.5" /><circle cx="326" cy="46" r="3.5" /><circle cx="342" cy="46" r="3.5" />
+                    <circle cx="236" cy="62" r="3.5" /><circle cx="254" cy="62" r="3.5" /><circle cx="272" cy="62" r="3.5" /><circle cx="290" cy="62" r="3.5" /><circle cx="308" cy="62" r="3.5" /><circle cx="326" cy="62" r="3.5" /><circle cx="342" cy="62" r="3.5" />
+                  </g>
+                  <text x="287" y="86" text-anchor="middle" fill="#5d2a1a" font-family="Inter,sans-serif" font-size="9" font-weight="600" letter-spacing="0.04em">MASS-SCALE BATCHES</text>
+                </svg>
+              </div>
+              <p>
+                Selling a pre-packaged strategy, on the other hand, is fast, easy to advertise, and infinitely scalable. It looks like market education on day one, and it only reveals its emptiness months later after it has already cost you time, confidence, and hard-earned savings.
+              </p>
+            </article>
+          </div>
+
+          <div class="sc-closing-panel">
+            <p>
+              Real market analysts do not try to predict tomorrow's candle. They decode observable evidence bit by bit, recognize what changed, define what proves them wrong, and control risk calmly. That is the exact standard TRADE SCHOOL (under THC Institute) was built to protect, live and one on one in Malayalam, for a deliberately small circle of learners from complete beginner to seasoned investor.
+            </p>
+          </div>
+        </div>
+
+        <!-- Section Call to Action -->
+        <div class="sc-cta-block reveal">
+          <div class="btn-row">
+            <a href="intro-session.html" class="btn btn--primary">Book a free 30-minute intro call</a>
+            <a href="art-of-making-wealth.html" class="btn btn--ghost">Compare our full 11-level curriculum <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+          <p class="hero-steep__reassurance">Speak with a 10+ year senior advisor first. Admission is granted only after formal assessment sessions, with a 100% refund if you quit right after assessment (no refund thereafter).</p>
+          <p class="risk-note">Education only. Trading and investing involve a real risk of loss, and no educational framework predicts markets or assures profits.</p>
+        </div>
+      </div>
+
+      <!-- Scoped Interactive Micro-Engine for #skipped-core (zero global script edits) -->
+      <script>
+        (function () {
+          var sec = document.getElementById('skipped-core');
+          if (!sec) return;
+
+          /* 1. Interactive Prediction & Liquidity Beat + Analytics Window Sync */
+          var beats = sec.querySelectorAll('.sc-beat');
+          var liqTabs = sec.querySelectorAll('.sc-liq-tab');
+          var liqPanes = sec.querySelectorAll('.sc-liq-pane');
+
+          function setBeat(num) {
+            beats.forEach(function (b) {
+              var on = b.getAttribute('data-beat') === num;
+              b.classList.toggle('is-active', on);
+              b.setAttribute('aria-selected', on ? 'true' : 'false');
+              var cue = b.querySelector('.sc-beat__cue');
+              if (cue) cue.textContent = on ? 'Viewing graphic' : 'Click to inspect';
+            });
+            liqTabs.forEach(function (t) {
+              var on = t.getAttribute('data-liq-tab') === num;
+              t.classList.toggle('is-active', on);
+              t.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            liqPanes.forEach(function (p) {
+              p.classList.toggle('is-active', p.getAttribute('data-liq-pane') === num);
+            });
+          }
+
+          beats.forEach(function (b) {
+            b.addEventListener('click', function () { setBeat(b.getAttribute('data-beat')); });
+            b.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setBeat(b.getAttribute('data-beat')); }
+            });
+          });
+          liqTabs.forEach(function (t) {
+            t.addEventListener('click', function () { setBeat(t.getAttribute('data-liq-tab')); });
+          });
+
+          /* 2. Obsidian Timeline Path Lens Toggle */
+          var stage = document.getElementById('sc-timeline-stage');
+          var lensBtns = sec.querySelectorAll('[data-sc-lens]');
+          lensBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var lens = btn.getAttribute('data-sc-lens');
+              if (stage) stage.setAttribute('data-lens', lens);
+              lensBtns.forEach(function (b) {
+                var on = b === btn;
+                b.classList.toggle('is-active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+              });
+            });
+          });
+
+          /* 3. Timeline Node <-> Stage Spotlight & Table Row Sync */
+          var stageData = {
+            '1': { label: 'Stage 01', status: 'TRADE SCHOOL: Taught from foundation \u00b7 Conventional: Skipped', desc: 'Market purpose & participant map: why financial markets exist, who participates (retail, HNIs, mutual funds, FIIs, market makers), and what each side is trying to achieve' },
+            '2': { label: 'Stage 02', status: 'TRADE SCHOOL: Taught in full depth \u00b7 Conventional: Skipped', desc: 'Exchange mechanics & market microstructure: how matching engines pair orders, bid-ask spreads, order-book queues, and how price physically moves one tick at a time' },
+            '3': { label: 'Stage 03', status: 'TRADE SCHOOL: Taught in full depth \u00b7 Conventional: Skipped', desc: 'Auction intelligence & fair value: reading price as a continuous live auction of balance, imbalance, acceptance, and rejection rather than static chart shapes' },
+            '4': { label: 'Stage 04', status: 'TRADE SCHOOL: Taught in full depth \u00b7 Conventional: Skipped', desc: 'Order flow & Institutional Activity and Inventory (IAI): reading volume, absorption, trapped participants, and how large players load or offload inventory across liquidity pools' },
+            '5': { label: 'Stage 05', status: 'TRADE SCHOOL: Taught in full depth \u00b7 Conventional: Skipped', desc: 'Data decoding & multi-timeframe context: connecting macro capital flows, higher-timeframe structure, and live session evidence to decode what is happening bit by bit without predicting' },
+            '6': { label: 'Stage 06', status: 'TRADE SCHOOL: Taught only after Stages 01 to 05 \u00b7 Conventional: Most courses start right here', desc: 'Conditional planning & strategy design: building risk-first conditional rules tailored to your own analysis, with clear proof of what invalidates your view' },
+            '7': { label: 'Stage 07', status: 'TRADE SCHOOL: Paced to genuine competence \u00b7 Conventional: Rushed into live clicking', desc: 'Disciplined execution & independent research: position sizing, paper-trading journal reviews, calm decision quality, and testing your own hypotheses as markets change' }
+          };
+
+          var nodes = sec.querySelectorAll('[data-stage-node]');
+          var rows = sec.querySelectorAll('[data-stage-row]');
+          var spotStage = document.getElementById('sc-spot-stage');
+          var spotStatus = document.getElementById('sc-spot-status');
+          var spotDesc = document.getElementById('sc-spot-desc');
+
+          function spotlightStage(num) {
+            var info = stageData[num];
+            if (!info) return;
+            nodes.forEach(function (n) { n.classList.toggle('is-spotlight', n.getAttribute('data-stage-node') === num); });
+            rows.forEach(function (r) { r.classList.toggle('is-synced', r.getAttribute('data-stage-row') === num); });
+            if (spotStage) spotStage.textContent = info.label;
+            if (spotStatus) spotStatus.textContent = info.status;
+            if (spotDesc) spotDesc.textContent = info.desc;
+          }
+
+          nodes.forEach(function (n) {
+            n.addEventListener('click', function () { spotlightStage(n.getAttribute('data-stage-node')); });
+            n.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spotlightStage(n.getAttribute('data-stage-node')); }
+            });
+          });
+        })();
+      </script>
     </section>
 
     <!-- ================================================================
