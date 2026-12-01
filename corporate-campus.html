@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
   <title>Corporate Financial Wellness &amp; Student Literacy | TRADE SCHOOL</title>
   <meta name="description"
     content="Conflict-free workplace financial wellness and school or college financial literacy workshops in Malayalam from THC Institute. Strictly education, zero product sales.">
@@ -43,7 +44,7 @@
   <header class="site-header">
     <div class="nav-inner">
       <a href="index.html" class="brand-mark" aria-label="TRADE SCHOOL Home">
-        <img src="assets/tradeschool-logo.png" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24">
+        <img src="assets/tradeschool-logo.png" srcset="assets/tradeschool-logo-446.png 446w, assets/tradeschool-logo.png 1024w" sizes="(max-width: 560px) 44vw, 223px" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24" decoding="async">
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
@@ -94,7 +95,7 @@
       <div class="nav-actions">
         <a href="intro-session.html" class="btn btn--primary btn--sm">Book intro call</a>
         <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6H17M3 10H17M3 14H17" /></svg>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6H17M3 10H17M3 14H17" /></svg>
         </button>
       </div>
     </div>
@@ -105,10 +106,10 @@
     <div>
       <div class="mobile-drawer__top">
         <a href="index.html" class="brand-mark">
-          <img src="assets/tradeschool-logo.png" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24">
+          <img src="assets/tradeschool-logo.png" srcset="assets/tradeschool-logo-446.png 446w, assets/tradeschool-logo.png 1024w" sizes="(max-width: 560px) 44vw, 223px" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24" loading="lazy" decoding="async">
         </a>
         <button id="mobile-close-btn" class="mobile-menu-btn" style="display:inline-flex" aria-label="Close menu">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5L15 15M15 5L5 15" /></svg>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5L15 15M15 5L5 15" /></svg>
         </button>
       </div>
       <div class="mobile-drawer__links">
@@ -201,7 +202,7 @@
 
         <div class="peach-banner mt-24 reveal" style="max-width:none;">
           <span class="t-eyebrow" style="color:var(--color-sienna);opacity:0.8;">Strict non-solicitation standard</span>
-          <p class="t-quote mt-12" style="color:var(--color-sienna);font-size:26px;">
+          <p class="t-quote mt-12" style="color:var(--color-sienna);font-size: 1.625rem;">
             Under THC Institute&rsquo;s corporate governance, we never collect participant phone numbers for marketing, never push demat accounts or insurance policies, and never offer tips or return claims.
           </p>
         </div>
@@ -240,24 +241,24 @@
             <div class="form-grid">
               <div class="field-group">
                 <label class="field-label" for="b-name">Your name</label>
-                <input id="b-name" class="field-input" type="text" data-field="b_name" placeholder="Full name" required>
-                <span class="field-error" data-error="b_name"></span>
+                <input id="b-name" name="name" class="field-input" type="text" data-field="b_name" placeholder="Full name" autocomplete="name" enterkeyhint="next" aria-describedby="err-b-name" required>
+                <span id="err-b-name" class="field-error" data-error="b_name" role="alert"></span>
               </div>
 
               <div class="field-group">
                 <label class="field-label" for="b-email">Work or institution email</label>
-                <input id="b-email" class="field-input" type="email" data-field="b_email" placeholder="name@organization.in" required>
-                <span class="field-error" data-error="b_email"></span>
+                <input id="b-email" name="email" class="field-input" type="email" inputmode="email" autocapitalize="none" data-field="b_email" placeholder="name@organization.in" autocomplete="email" enterkeyhint="next" aria-describedby="err-b-email" required>
+                <span id="err-b-email" class="field-error" data-error="b_email" role="alert"></span>
               </div>
 
               <div class="field-group field-group--full">
                 <label class="field-label" for="b-org">Organization or campus name</label>
-                <input id="b-org" class="field-input" type="text" data-field="b_org" placeholder="Company, school, or college name" required>
-                <span class="field-error" data-error="b_org"></span>
+                <input id="b-org" name="organization" class="field-input" type="text" data-field="b_org" placeholder="Company, school, or college name" autocomplete="organization" enterkeyhint="next" aria-describedby="err-b-org" required>
+                <span id="err-b-org" class="field-error" data-error="b_org" role="alert"></span>
               </div>
 
-              <div class="field-group field-group--full">
-                <span class="field-label">Workshop type</span>
+              <fieldset class="field-group field-group--full" style="border:0;padding:0;margin:0;min-width:0;">
+                <legend class="field-label">Workshop type</legend>
                 <div class="radio-grid">
                   <label class="radio-card">
                     <input type="radio" name="workshop_type" value="Corporate Financial Wellness" checked>
@@ -268,11 +269,11 @@
                     <span>School or College Literacy</span>
                   </label>
                 </div>
-              </div>
+              </fieldset>
 
               <div class="field-group field-group--full">
                 <label class="field-label" for="b-size">Group size and preferred month</label>
-                <textarea id="b-size" class="field-textarea" placeholder="Approximate cohort size, online worldwide or on-site in Kerala, and preferred month"></textarea>
+                <textarea id="b-size" name="cohort_details" class="field-textarea" enterkeyhint="done" placeholder="Approximate cohort size, online worldwide or on-site in Kerala, and preferred month"></textarea>
               </div>
 
               <div class="field-group field-group--full">
@@ -285,14 +286,14 @@
 
             <div class="btn-row btn-row--left mt-24">
               <button type="submit" class="btn btn--primary">Send me the workshop brief</button>
-              <a href="intro-session.html" class="btn btn--ghost">Schedule a 15-minute organizer call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a href="intro-session.html" class="btn btn--ghost"><span>Schedule a 15-minute organizer call <span class="arrow" aria-hidden="true">&rarr;</span></span></a>
             </div>
             <p class="hero-steep__reassurance" style="text-align:left;">Written reply within 1 business day. Zero third-party data sharing.</p>
           </form>
 
           <div id="workshop-form-success" class="form-success-banner" role="status" aria-live="polite">
             <strong>Workshop brief request received.</strong>
-            <p class="mt-12" style="font-size:14.5px;">Thank you. We will share sample agendas, written quotes, and clear cancellation terms within 1 business day with zero third-party data sharing.</p>
+            <p class="mt-12" style="font-size: 0.9062rem;">Thank you. We will share sample agendas, written quotes, and clear cancellation terms within 1 business day with zero third-party data sharing.</p>
           </div>
         </div>
       </div>
@@ -305,7 +306,7 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="index.html" class="brand-mark" aria-label="TRADE SCHOOL Home">
-            <img src="assets/tradeschool-logo.png" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24">
+            <img src="assets/tradeschool-logo.png" srcset="assets/tradeschool-logo-446.png 446w, assets/tradeschool-logo.png 1024w" sizes="(max-width: 560px) 44vw, 223px" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24" loading="lazy" decoding="async">
           </a>
           <p class="t-caption mt-12">TRADE SCHOOL is a financial education and human empowerment division of THC Institute, by The Happiness Company Business Solutions Pvt. Ltd.</p>
         </div>

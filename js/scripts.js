@@ -16,31 +16,61 @@
   const closeBtn = document.getElementById('mobile-close-btn');
   const drawer = document.getElementById('mobile-drawer');
 
-  function setDrawer(open) {
+  function getFocusableIn(container) {
+    return Array.from(
+      container.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => el.offsetParent !== null);
+  }
+
+  function setDrawer(open, restoreFocus) {
     if (!drawer || !menuBtn) return;
     drawer.classList.toggle('is-open', open);
     drawer.setAttribute('aria-hidden', String(!open));
+    if (open) {
+      drawer.setAttribute('role', 'dialog');
+      drawer.setAttribute('aria-modal', 'true');
+    } else {
+      drawer.removeAttribute('aria-modal');
+    }
     menuBtn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
     syncStickyBar();
-    if (open && closeBtn) closeBtn.focus();
+    if (open && closeBtn) {
+      closeBtn.focus();
+    } else if (!open && restoreFocus) {
+      menuBtn.focus();
+    }
   }
 
   if (menuBtn && drawer) {
-    menuBtn.addEventListener('click', () => setDrawer(true));
-    if (closeBtn) closeBtn.addEventListener('click', () => setDrawer(false));
+    menuBtn.addEventListener('click', () => setDrawer(true, false));
+    if (closeBtn) closeBtn.addEventListener('click', () => setDrawer(false, true));
     drawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setDrawer(false));
+      link.addEventListener('click', () => setDrawer(false, false));
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
-        setDrawer(false);
-        menuBtn.focus();
+      if (!drawer.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        setDrawer(false, true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getFocusableIn(drawer);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
   }
 
-  /* Desktop Dropdown click & keyboard toggle */
+  /* Desktop Dropdown click & keyboard toggle (including Escape dismissal) */
   const dropdowns = document.querySelectorAll('.nav-dropdown');
   dropdowns.forEach((dd) => {
     const trigger = dd.querySelector('.nav-drop-trigger');
@@ -68,6 +98,40 @@
         if (t) t.setAttribute('aria-expanded', 'false');
       });
     }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    dropdowns.forEach((dd) => {
+      if (dd.classList.contains('is-open') || dd.contains(document.activeElement)) {
+        dd.classList.remove('is-open');
+        const t = dd.querySelector('.nav-drop-trigger');
+        if (t) {
+          t.setAttribute('aria-expanded', 'false');
+          t.focus();
+        }
+      }
+    });
+  });
+
+  /* Universal WAI-ARIA Roving Arrow-Key Navigation for all [role="tablist"] */
+  document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+    tablist.addEventListener('keydown', (e) => {
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      if (!tabs.length) return;
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabs.length - 1;
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        tabs[nextIdx].focus();
+        tabs[nextIdx].click();
+      }
+    });
   });
 
   /* ------------------------------------------------------------------------
@@ -217,8 +281,9 @@
       currY += (targetY - currY) * 0.08;
       floatCards.forEach((card) => {
         const depth = parseFloat(card.getAttribute('data-parallax')) || 12;
-        card.style.marginLeft = `${(currX * depth).toFixed(1)}px`;
-        card.style.marginTop = `${(currY * depth).toFixed(1)}px`;
+        const dx = (currX * depth).toFixed(1);
+        const dy = (currY * depth).toFixed(1);
+        card.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
       });
       if (Math.abs(targetX - currX) > 0.002 || Math.abs(targetY - currY) > 0.002) {
         rafId = requestAnimationFrame(tickParallax);
@@ -677,20 +742,49 @@
      ------------------------------------------------------------------------ */
   const workshopForm = document.getElementById('workshop-brief-form');
   if (workshopForm) {
+    const submitBtn = workshopForm.querySelector('button[type="submit"]');
+    const fields = [
+      { key: 'b_name', msg: 'Please enter your name.' },
+      { key: 'b_email', msg: 'Please enter a valid work or institution email address.', email: true },
+      { key: 'b_org', msg: 'Please enter your organization or campus name.' }
+    ];
+
+    fields.forEach((f) => {
+      const inp = workshopForm.querySelector(`[data-field="${f.key}"]`);
+      const err = workshopForm.querySelector(`[data-error="${f.key}"]`);
+      if (!inp) return;
+      inp.addEventListener('input', () => {
+        if (inp.classList.contains('is-invalid')) {
+          const val = inp.value.trim();
+          const ok = Boolean(val) && (!f.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val));
+          if (ok) {
+            inp.classList.remove('is-invalid');
+            inp.removeAttribute('aria-invalid');
+            if (err) {
+              err.textContent = '';
+              err.classList.remove('is-visible');
+            }
+          }
+        }
+      });
+    });
+
     workshopForm.addEventListener('submit', (e) => {
       e.preventDefault();
       let valid = true;
-      const fields = [
-        { key: 'b_name', msg: 'Please enter your name.' },
-        { key: 'b_email', msg: 'Please enter a valid work or institution email address.', email: true },
-        { key: 'b_org', msg: 'Please enter your organization or campus name.' }
-      ];
+      let firstInvalid = null;
 
       fields.forEach((f) => {
         const inp = workshopForm.querySelector(`[data-field="${f.key}"]`);
         const err = workshopForm.querySelector(`[data-error="${f.key}"]`);
-        if (err) err.classList.remove('is-visible');
-        if (inp) inp.classList.remove('is-invalid');
+        if (err) {
+          err.textContent = '';
+          err.classList.remove('is-visible');
+        }
+        if (inp) {
+          inp.classList.remove('is-invalid');
+          inp.removeAttribute('aria-invalid');
+        }
         const val = inp ? inp.value.trim() : '';
         const bad = !val || (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val));
         if (bad) {
@@ -698,18 +792,42 @@
             err.textContent = f.msg;
             err.classList.add('is-visible');
           }
-          if (inp) inp.classList.add('is-invalid');
+          if (inp) {
+            inp.classList.add('is-invalid');
+            inp.setAttribute('aria-invalid', 'true');
+            if (!firstInvalid) firstInvalid = inp;
+          }
           valid = false;
         }
       });
 
-      if (!valid) return;
-      const banner = document.getElementById('workshop-form-success');
-      if (banner) {
-        banner.classList.add('is-visible');
-        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!valid) {
+        if (firstInvalid) firstInvalid.focus();
+        return;
       }
-      workshopForm.reset();
+
+      const origLabel = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+        submitBtn.textContent = 'Sending brief…';
+      }
+
+      const finish = () => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+          submitBtn.textContent = origLabel;
+        }
+        const banner = document.getElementById('workshop-form-success');
+        if (banner) {
+          banner.classList.add('is-visible');
+          banner.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+        }
+        workshopForm.reset();
+      };
+
+      window.setTimeout(finish, prefersReducedMotion ? 0 : 180);
     });
   }
 
@@ -906,7 +1024,7 @@
     .forEach((el) => {
       el.addEventListener('click', () => {
         if (window.innerWidth <= 768 && typeof el.scrollIntoView === 'function') {
-          el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
         }
       });
     });

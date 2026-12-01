@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
   <title>TRADE SCHOOL | 1-on-1 Malayalam Stock Market Mentorship</title>
   <meta name="description"
     content="Learning a strategy is not learning markets. Live 1-on-1 Malayalam market education worldwide from a 10+ year senior faculty at THC Institute. Beginner to HNI.">
@@ -30,12 +31,14 @@
     #skipped-core .sc-pill {
       cursor: default;
       text-align: center;
-      font-size: clamp(11px, 1.2vw, 13.5px);
+      font-size: clamp(0.6875rem, 0.4469rem + 0.56vw, 0.8438rem);
     }
 
-    #skipped-core .sc-pill:hover {
+    @media (hover: hover) and (pointer: fine) {
+      #skipped-core .sc-pill:hover {
       background: rgba(20, 22, 25, 0.045);
       border-color: rgba(20, 22, 25, 0.08);
+    }
     }
 
     /* ================================================================
@@ -57,7 +60,7 @@
     }
 
     #skipped-core .sc-hook-story__lead {
-      font-size: clamp(16.5px, 1.38vw, 18px);
+      font-size: clamp(1.0312rem, 0.6703rem + 0.56vw, 1.125rem);
       line-height: 1.66;
       color: var(--color-ink);
     }
@@ -88,14 +91,14 @@
     #skipped-core .sc-question-lead {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(22px, 2.2vw, 29px);
+      font-size: clamp(1.375rem, 0.8938rem + 1.12vw, 1.8125rem);
       line-height: 1.2;
       letter-spacing: -0.015em;
       color: var(--color-editorial-purple);
     }
 
     #skipped-core .sc-question-body {
-      font-size: clamp(15.5px, 1.25vw, 16.5px);
+      font-size: clamp(0.9688rem, 0.6297rem + 0.49vw, 1.0312rem);
       line-height: 1.64;
       color: var(--color-ink);
     }
@@ -142,7 +145,7 @@
     }
 
     #skipped-core .sc-win-title {
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 500;
       color: var(--color-slate);
       letter-spacing: 0.01em;
@@ -156,7 +159,7 @@
       border-radius: var(--radius-pill);
       background: var(--color-peach);
       color: var(--color-sienna);
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 600;
       letter-spacing: 0.03em;
     }
@@ -188,7 +191,7 @@
     #skipped-core .sc-subhead {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(27px, 3vw, 42px);
+      font-size: clamp(1.6875rem, 0.9281rem + 1.94vw, 2.625rem);
       line-height: 1.15;
       letter-spacing: -0.018em;
       color: var(--color-ink);
@@ -199,12 +202,18 @@
       margin-top: clamp(28px, 3.6vw, 44px);
       background: #f3f4f6;
       border: 1px solid rgba(20, 22, 25, 0.06);
-      border-radius: clamp(22px, 2.5vw, 30px);
-      padding: clamp(16px, 2.4vw, 32px);
+      --sc-r-stage: clamp(26px, 2.8vw, 34px);
+      --sc-pad-stage: clamp(14px, 2vw, 22px);
+      border-radius: var(--sc-r-stage);
+      padding: var(--sc-pad-stage);
       display: grid;
       grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
       gap: clamp(18px, 2.6vw, 30px);
       align-items: start;
+    }
+
+    #skipped-core .sc-liq-stage .sc-artifact-win {
+      border-radius: max(12px, calc(var(--sc-r-stage) - var(--sc-pad-stage)));
     }
 
     #skipped-core .sc-beats {
@@ -220,10 +229,10 @@
       width: 100%;
       background: rgba(255, 255, 255, 0.64);
       border: 1px solid rgba(20, 22, 25, 0.07);
-      border-radius: 20px;
+      border-radius: max(12px, calc(var(--sc-r-stage) - var(--sc-pad-stage)));
       padding: clamp(18px, 2.3vw, 26px) clamp(18px, 2.3vw, 26px) clamp(18px, 2.3vw, 26px) clamp(22px, 2.6vw, 30px);
       cursor: pointer;
-      transition: background-color 0.28s var(--ease-steep), border-color 0.28s var(--ease-steep), box-shadow 0.32s var(--ease-expo), transform 0.28s var(--ease-spring);
+      transition: background-color 200ms var(--ease-steep), border-color 200ms var(--ease-steep), transform 220ms var(--ease-spring);
     }
 
     #skipped-core .sc-beat::before {
@@ -238,8 +247,10 @@
       transition: background-color 0.25s var(--ease-steep);
     }
 
-    #skipped-core .sc-beat:hover {
+    @media (hover: hover) and (pointer: fine) {
+      #skipped-core .sc-beat:hover {
       background: rgba(255, 255, 255, 0.9);
+    }
     }
 
     #skipped-core .sc-beat.is-active {
@@ -268,7 +279,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 600;
       letter-spacing: 0.055em;
       text-transform: uppercase;
@@ -284,7 +295,7 @@
     }
 
     #skipped-core .sc-beat__cue {
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 500;
       color: var(--color-ash);
       padding: 3px 9px;
@@ -304,7 +315,7 @@
     }
 
     #skipped-core .sc-beat__copy p {
-      font-size: 15.25px;
+      font-size: 0.9531rem;
       line-height: 1.62;
       color: var(--color-ink-muted);
       transition: color 0.25s var(--ease-steep);
@@ -335,7 +346,7 @@
     }
 
     #skipped-core .sc-liq-tab {
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 500;
       color: var(--color-slate);
       padding: 5px 11px;
@@ -388,7 +399,7 @@
 
     #skipped-core .sc-readout-cell__k {
       display: block;
-      font-size: 10.5px;
+      font-size: 0.6562rem;
       font-weight: 600;
       letter-spacing: 0.055em;
       text-transform: uppercase;
@@ -398,7 +409,7 @@
 
     #skipped-core .sc-readout-cell__v {
       display: block;
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 500;
       color: var(--color-ink);
       line-height: 1.35;
@@ -416,7 +427,7 @@
     }
 
     #skipped-core .sc-timeline-intro p {
-      font-size: clamp(16px, 1.32vw, 17.5px);
+      font-size: clamp(1rem, 0.65rem + 0.54vw, 1.0938rem);
       line-height: 1.64;
       color: var(--color-ink-muted);
     }
@@ -464,7 +475,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -492,14 +503,16 @@
     #skipped-core .sc-lens-btn {
       padding: 6px 13px;
       border-radius: var(--radius-pill);
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 500;
       color: rgba(255, 255, 255, 0.66);
       transition: background-color 0.22s var(--ease-steep), color 0.22s var(--ease-steep);
     }
 
-    #skipped-core .sc-lens-btn:hover {
+    @media (hover: hover) and (pointer: fine) {
+      #skipped-core .sc-lens-btn:hover {
       color: #ffffff;
+    }
     }
 
     #skipped-core .sc-lens-btn.is-active {
@@ -565,7 +578,7 @@
       align-items: center;
       padding: 4px 10px;
       border-radius: var(--radius-pill);
-      font-size: 10px;
+      font-size: 0.625rem;
       font-weight: 600;
       letter-spacing: 0.045em;
       text-transform: uppercase;
@@ -584,7 +597,7 @@
     }
 
     #skipped-core .sc-pointer-sub {
-      font-size: 12.25px;
+      font-size: 0.7656rem;
       line-height: 1.42;
       color: rgba(255, 255, 255, 0.8);
     }
@@ -622,11 +635,13 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      border-radius: 20px;
-      padding: 16px 14px 18px;
+      --sc-r-zone: 22px;
+      --sc-pad-zone: 12px;
+      border-radius: var(--sc-r-zone);
+      padding: 16px var(--sc-pad-zone) 16px;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      transition: opacity 0.38s var(--ease-steep), border-color 0.38s var(--ease-steep), background-color 0.38s var(--ease-steep);
+      transition: opacity 240ms var(--ease-steep), border-color 240ms var(--ease-steep), background-color 240ms var(--ease-steep);
     }
 
     #skipped-core .sc-zone-box--core {
@@ -651,7 +666,7 @@
     }
 
     #skipped-core .sc-zone-kicker {
-      font-size: 10.5px;
+      font-size: 0.6562rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -667,7 +682,7 @@
     }
 
     #skipped-core .sc-zone-bracket {
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 480;
       line-height: 1.38;
       color: rgba(255, 255, 255, 0.9);
@@ -767,11 +782,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       flex-shrink: 0;
       background: #1b1922;
-      transition: transform 0.25s var(--ease-spring), background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+      transition: transform 220ms var(--ease-spring), background-color 200ms var(--ease-steep), border-color 200ms var(--ease-steep);
     }
 
     #skipped-core .sc-zone-box--core .sc-node__badge {
@@ -803,24 +819,36 @@
       flex: 1;
       background: rgba(255, 255, 255, 0.055);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
+      border-radius: calc(var(--sc-r-zone, 22px) - var(--sc-pad-zone, 12px));
       padding: 13px 11px 14px;
       display: flex;
       flex-direction: column;
       gap: 7px;
-      transition: background-color 0.25s var(--ease-steep), border-color 0.25s var(--ease-steep), transform 0.25s var(--ease-spring);
+      transition: background-color 200ms var(--ease-steep), border-color 200ms var(--ease-steep), transform 220ms var(--ease-spring);
     }
 
-    #skipped-core .sc-node:hover .sc-node__card,
     #skipped-core .sc-node.is-spotlight .sc-node__card {
       background: rgba(255, 255, 255, 0.11);
       border-color: rgba(255, 255, 255, 0.3);
       transform: translateY(-2px);
     }
 
-    #skipped-core .sc-node:hover .sc-node__badge,
+    @media (hover: hover) and (pointer: fine) {
+      #skipped-core .sc-node:hover .sc-node__card {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+    }
+
     #skipped-core .sc-node.is-spotlight .sc-node__badge {
       transform: scale(1.06);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      #skipped-core .sc-node:hover .sc-node__badge {
+      transform: scale(1.06);
+    }
     }
 
     #skipped-core .sc-node__icon {
@@ -839,7 +867,7 @@
     }
 
     #skipped-core .sc-node__title {
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 560;
       line-height: 1.28;
       color: #ffffff;
@@ -847,7 +875,7 @@
     }
 
     #skipped-core .sc-node__sub {
-      font-size: 12px;
+      font-size: 0.75rem;
       line-height: 1.38;
       color: rgba(255, 255, 255, 0.6);
     }
@@ -864,7 +892,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px 16px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       line-height: 1.48;
       color: rgba(255, 255, 255, 0.86);
     }
@@ -881,7 +909,7 @@
     }
 
     #skipped-core .sc-spotlight-bar__chip {
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 10px;
@@ -897,9 +925,10 @@
       padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.09);
       text-align: center;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       line-height: 1.5;
       color: rgba(255, 255, 255, 0.62);
+      text-wrap: pretty;
     }
 
     /* ================================================================
@@ -917,7 +946,7 @@
       border-radius: var(--radius-pill);
       background: #f3effa;
       color: var(--color-editorial-purple);
-      font-size: 12.5px;
+      font-size: 0.7812rem;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -935,7 +964,7 @@
       border-radius: var(--radius-pill);
       background: rgba(20, 22, 25, 0.055);
       color: var(--color-ink-muted);
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 500;
     }
 
@@ -945,7 +974,7 @@
       border-radius: 10px;
       background: var(--color-peach);
       color: var(--color-sienna);
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       line-height: 1.4;
     }
 
@@ -989,7 +1018,7 @@
     #skipped-core .sc-econ-intro {
       margin: 16px auto 0;
       max-width: 680px;
-      font-size: clamp(16.5px, 1.4vw, 18.5px);
+      font-size: clamp(1.0312rem, 0.6703rem + 0.59vw, 1.1562rem);
       line-height: 1.6;
       color: var(--color-ink-muted);
     }
@@ -1008,7 +1037,7 @@
     #skipped-core .sc-thesis-banner p {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(24px, 2.9vw, 38px);
+      font-size: clamp(1.5rem, 0.825rem + 1.89vw, 2.375rem);
       line-height: 1.22;
       letter-spacing: -0.018em;
       color: var(--color-ink);
@@ -1028,12 +1057,12 @@
     }
 
     #skipped-core .sc-econ-card {
-      border-radius: clamp(22px, 2.4vw, 28px);
-      padding: clamp(24px, 3.2vw, 36px);
+      border-radius: var(--radius-fluid);
+      padding: var(--space-pad-card);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 22px;
+      gap: var(--space-gap-md);
       border: 1px solid transparent;
     }
 
@@ -1052,7 +1081,7 @@
     #skipped-core .sc-econ-art {
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(20, 22, 25, 0.06);
-      border-radius: 18px;
+      border-radius: 12px;
       padding: 16px 14px;
     }
 
@@ -1063,7 +1092,7 @@
     }
 
     #skipped-core .sc-econ-card p {
-      font-size: clamp(15.5px, 1.25vw, 16.5px);
+      font-size: clamp(0.9688rem, 0.6297rem + 0.49vw, 1.0312rem);
       line-height: 1.66;
       color: var(--color-ink);
     }
@@ -1079,7 +1108,7 @@
     }
 
     #skipped-core .sc-closing-panel p {
-      font-size: clamp(16px, 1.32vw, 17.5px);
+      font-size: clamp(1rem, 0.65rem + 0.54vw, 1.0938rem);
       line-height: 1.68;
       color: var(--color-ink);
     }
@@ -1092,12 +1121,65 @@
       text-align: center;
     }
 
+    #skipped-core .sc-beat,
+    #skipped-core .sc-liq-tab,
+    #skipped-core .sc-lens-btn,
+    #skipped-core .sc-node {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    #skipped-core .sc-beat__copy p {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    #skipped-core .sc-beat:active,
+    #skipped-core .sc-liq-tab:active,
+    #skipped-core .sc-lens-btn:active,
+    #skipped-core .sc-node:active .sc-node__card {
+      opacity: 0.86;
+      transform: scale(0.985);
+    }
+
+    @media (max-width: 768px), (pointer: coarse) {
+      #skipped-core .sc-liq-tabs {
+        gap: 8px;
+      }
+
+      #skipped-core .sc-liq-tab {
+        min-block-size: 44px;
+        min-inline-size: 44px;
+        padding: 10px 14px;
+      }
+
+      #skipped-core .sc-lens-pills {
+        gap: 8px;
+      }
+
+      #skipped-core .sc-lens-btn {
+        min-block-size: 44px;
+        padding: 10px 14px;
+      }
+    }
+
+    #skipped-core .sc-win-bar > *,
+    #skipped-core .sc-beat__meta > *,
+    #skipped-core .sc-lens-bar > *,
+    #skipped-core .sc-zone-head > *,
+    #skipped-core .sc-econ-card > *,
+    #skipped-core .sc-liq-readout > * {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
     /* ================================================================
-       RESPONSIVE BREAKPOINTS (1080px / 900px / 560px)
+       RESPONSIVE BREAKPOINTS (1080px / 920px / 560px)
        ================================================================ */
     @media (max-width: 1080px) {
       #skipped-core .sc-zones-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto;
         gap: 20px;
       }
@@ -1135,7 +1217,7 @@
 
       #skipped-core .sc-nodes--5,
       #skipped-core .sc-nodes--2 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
       }
 
@@ -1192,11 +1274,11 @@
       }
 
       #skipped-core .sc-node__title {
-        font-size: 15px;
+        font-size: 0.9375rem;
       }
 
       #skipped-core .sc-node__sub {
-        font-size: 13px;
+        font-size: 0.8125rem;
       }
     }
 
@@ -1204,7 +1286,7 @@
       #skipped-core .sc-hook-grid,
       #skipped-core .sc-liq-stage,
       #skipped-core .sc-econ-cards {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       #skipped-core .sc-liq-visual {
@@ -1237,8 +1319,8 @@
       #skipped-core .sc-lens-pills {
         width: 100%;
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 4px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
         border-radius: 16px;
       }
 
@@ -1246,18 +1328,18 @@
         width: 100%;
         text-align: center;
         padding: 8px 12px;
-        font-size: 12px;
+        font-size: 0.75rem;
       }
 
       #skipped-core .sc-diagram-footnote {
         text-align: left;
-        font-size: 13px;
+        font-size: 0.8125rem;
       }
 
       #skipped-core .sc-node__badge {
         width: 36px;
         height: 36px;
-        font-size: 12px;
+        font-size: 0.75rem;
       }
 
       #skipped-core .sc-node:not(:last-child)::before {
@@ -1268,11 +1350,11 @@
 
       #skipped-core .sc-pointer-stem--ts svg,
       #skipped-core .sc-pointer-stem--conv svg {
-        left: 31px;
+        left: calc(12px + 1.5px + 18px);
       }
 
       #skipped-core .sc-liq-readout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -1383,7 +1465,7 @@
   <header class="site-header">
     <div class="nav-inner">
       <a href="index.html" class="brand-mark" aria-label="TRADE SCHOOL Home">
-        <img src="assets/tradeschool-logo.png" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24">
+        <img src="assets/tradeschool-logo.png" srcset="assets/tradeschool-logo-446.png 446w, assets/tradeschool-logo.png 1024w" sizes="(max-width: 560px) 44vw, 223px" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24" decoding="async">
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
@@ -1441,8 +1523,7 @@
         <a href="intro-session.html" class="btn btn--primary btn--sm">Book intro call</a>
         <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false"
           aria-controls="mobile-drawer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-            stroke-linecap="round">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M3 6H17M3 10H17M3 14H17" />
           </svg>
         </button>
@@ -1455,11 +1536,10 @@
     <div>
       <div class="mobile-drawer__top">
         <a href="index.html" class="brand-mark">
-          <img src="assets/tradeschool-logo.png" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24">
+          <img src="assets/tradeschool-logo.png" srcset="assets/tradeschool-logo-446.png 446w, assets/tradeschool-logo.png 1024w" sizes="(max-width: 560px) 44vw, 223px" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24" loading="lazy" decoding="async">
         </a>
         <button id="mobile-close-btn" class="mobile-menu-btn" style="display:inline-flex" aria-label="Close menu">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-            stroke-linecap="round">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M5 5L15 15M15 5L5 15" />
           </svg>
         </button>
@@ -1503,7 +1583,7 @@
       <div class="grain-overlay grain-overlay--steep" aria-hidden="true"></div>
       <div class="hero-steep__fade-bottom" aria-hidden="true"></div>
 
-      <div class="hero-steep__stage" style="min-height:auto;padding-top:36px;padding-bottom:32px;">
+      <div class="hero-steep__stage hero-steep__stage--compact">
         <div class="hero-steep__center" style="max-width:780px;">
           <a href="intro-session.html" class="announcement-pill">
             <span class="announcement-pill__dot" aria-hidden="true"></span>
@@ -1522,7 +1602,7 @@
 
           <div class="btn-row">
             <a href="intro-session.html" class="btn btn--primary">Book a free 30-minute intro call</a>
-            <a href="market-basics.html" class="btn btn--ghost">Read the plain-English market guide <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="market-basics.html" class="btn btn--ghost"><span>Read the plain-English market guide <span class="arrow" aria-hidden="true">&rarr;</span></span></a>
           </div>
 
           <p class="hero-steep__reassurance">
@@ -1541,8 +1621,8 @@
         </div>
       </div>
 
-      <!-- Visual: Clean Light-Mode Historical Auction Chart Card -->
-      <div class="hero-window-wrap reveal">
+      <!-- Visual: Clean Light-Mode Historical Auction Chart Card (Visible immediately above 1440x900 fold) -->
+      <div class="hero-window-wrap is-in">
         <div class="steep-app-window" role="region"
           aria-label="Clean historical market chart illustrating buyer and seller auction zones for educational purposes.">
           <div class="app-window__chrome">
@@ -1571,14 +1651,14 @@
             <div class="app-win-main">
               <div>
                 <span id="app-win-badge" class="app-win-reasoning">Historical Educational Illustration &middot; Auction Zones</span>
-                <h2 id="app-win-title" style="font-size:19px;font-weight:500;color:var(--color-ink);line-height:1.34;">
+                <h2 id="app-win-title" style="font-size: 1.1875rem;font-weight:500;color:var(--color-ink);line-height:1.34;">
                   Reading buyer-seller auction zones without indicators</h2>
-                <p id="app-win-summary" class="t-body mt-12" style="font-size:14.5px;">
+                <p id="app-win-summary" class="t-body mt-12" style="font-size: 0.9062rem;">
                   Instead of reacting to a colored arrow, you map where buyers and sellers previously agreed on fair value, watch whether aggressive pressure gets absorbed, and mark the exact price that proves your view wrong.
                 </p>
               </div>
 
-              <div style="margin-top:18px;background:#fafafb;border:1px solid var(--color-rule);border-radius:14px;padding:16px 16px 12px;">
+              <div style="margin-top:18px;background:#fafafb;border:1px solid var(--color-rule);border-radius:10px;padding:16px 16px 12px;">
                 <svg viewBox="0 0 510 144" width="100%" height="144" fill="none" role="img"
                   aria-label="Clean historical market chart illustrating buyer and seller auction zones for educational purposes.">
                   <rect x="12" y="14" width="486" height="24" rx="5" fill="#fbe1d1" fill-opacity="0.48" />
@@ -1613,7 +1693,7 @@
                   <div id="app-kv-4" class="app-win-kv"><span>Invalidation</span><span>Clear Acceptance Below</span></div>
                 </div>
               </div>
-              <a href="art-of-making-wealth.html" class="link-arrow mt-20" style="font-size:14.5px;">See the 11-level syllabus <span class="arrow">&rarr;</span></a>
+              <a href="art-of-making-wealth.html" class="link-arrow mt-20" style="font-size: 0.9062rem;">See the 11-level syllabus <span class="arrow">&rarr;</span></a>
             </div>
           </div>
         </div>
@@ -1631,16 +1711,16 @@
         </div>
 
         <div class="prose-narrow mt-32 reveal" style="display:flex;flex-direction:column;gap:16px;">
-          <p class="t-body" style="color:var(--color-ink);font-size:17px;">
+          <p class="t-body" style="color:var(--color-ink);font-size: 1.0625rem;">
             You want your savings to work harder, so you open a video to learn the basics. Ten minutes later, you are buried in dense English jargon, conflicting opinions, and a quiet fear of trusting the wrong voice.
           </p>
-          <p class="t-body" style="color:var(--color-ink);font-size:17px;">
+          <p class="t-body" style="color:var(--color-ink);font-size: 1.0625rem;">
             Or you already have screen time. You paid for a course, memorized a named strategy, or added another indicator (a math formula calculated from past prices) hoping it would remove the guesswork. When the market shifts character, the rules stop working, and you still cannot explain out loud why a price just moved.
           </p>
-          <p class="t-body" style="color:var(--color-ink);font-size:17px;">
+          <p class="t-body" style="color:var(--color-ink);font-size: 1.0625rem;">
             <strong>Neither situation means you cannot learn this.</strong> A strategy is only the final checklist of someone who already understood the auction underneath. Handing you those rules without teaching you the market turns education into quiet guesswork.
           </p>
-          <p class="t-body" style="color:rgba(20,22,25,0.82);font-size:15.5px;">
+          <p class="t-body" style="color:rgba(20,22,25,0.82);font-size: 0.9688rem;">
             India&rsquo;s market regulator, SEBI, shows how steep the cost of guessing can be. In FY2024-25, roughly 91% of individual equity futures and options traders lost money, totaling Rs 1,05,603 crore in net losses (SEBI study, July 2025). An earlier study covering FY2022 to FY2024 found 93% of individual derivatives traders lost over Rs 1.8 lakh crore, and a July 2024 study found 7 out of 10 intraday equity traders lost money. Those figures are not here to frighten you. They show one plain reality: clicking buy on an app is very different from understanding the room you just stepped into.
           </p>
         </div>
@@ -1999,7 +2079,7 @@
                   </div>
                 </div>
                 <div class="sc-pointer-stem sc-pointer-stem--ts" aria-hidden="true">
-                  <svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                     <line x1="8" y1="0" x2="8" y2="20" />
                     <path d="M3 15L8 21L13 15" />
                   </svg>
@@ -2127,7 +2207,7 @@
                   </div>
                 </div>
                 <div class="sc-pointer-stem sc-pointer-stem--conv" aria-hidden="true">
-                  <svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                     <line x1="8" y1="0" x2="8" y2="20" />
                     <path d="M3 15L8 21L13 15" />
                   </svg>
@@ -2625,12 +2705,12 @@
         </div>
 
         <div class="tower-wrap reveal">
-          <!-- Left: 3 Sharp Pillars -->
-          <div style="display:flex;flex-direction:column;gap:18px;">
+          <!-- Left: 3 Sharp Pillars (Stretched Flush to 11-Level Tower) -->
+          <div class="tower-pillars">
             <div class="glass-hub" style="padding:26px 26px;">
               <span class="t-eyebrow" style="color:#e8b87d;">01 &middot; Native Clarity</span>
               <h3 class="t-feature-title mt-12" style="color:#ffffff;">Think clearly in your native language</h3>
-              <p class="t-body mt-12" style="font-size:15px;">
+              <p class="t-body mt-12" style="font-size: 0.9375rem;">
                 Reasoning about risk, probability, and live auctions sinks in faster when you are not translating finance jargon in your head. Every session runs live in clear Malayalam for Malayalees across Kerala, India, the Gulf, Europe, North America, and beyond.
               </p>
             </div>
@@ -2638,7 +2718,7 @@
             <div class="glass-hub" style="padding:26px 26px;">
               <span class="t-eyebrow" style="color:#a78bfa;">02 &middot; Veteran Bench</span>
               <h3 class="t-feature-title mt-12" style="color:#ffffff;">A 10+ year senior faculty at every stage</h3>
-              <p class="t-body mt-12" style="font-size:15px;">
+              <p class="t-body mt-12" style="font-size: 0.9375rem;">
                 From your introductory call and diagnostic assessment to live one-on-one mentorship, you work exclusively with seasoned market professionals holding over a decade of experience under THC Institute governance.
               </p>
             </div>
@@ -2646,7 +2726,7 @@
             <div class="glass-hub" style="padding:26px 26px;">
               <span class="t-eyebrow" style="color:#2dd4bf;">03 &middot; Competence First</span>
               <h3 class="t-feature-title mt-12" style="color:#ffffff;">Built around real competence, not fixed calendars</h3>
-              <p class="t-body mt-12" style="font-size:15px;">
+              <p class="t-body mt-12" style="font-size: 0.9375rem;">
                 One student, one dedicated mentor, live every session. Compare our 11-level Market Intelligence Framework line by line against any stock market curriculum in Kerala before you spend a rupee.
               </p>
             </div>
@@ -2660,9 +2740,9 @@
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;">
                 <div>
                   <span class="t-eyebrow" style="color:#e8b87d;">11-Level Progression</span>
-                  <div style="font-size:17px;font-weight:500;color:#ffffff;margin-top:4px;">Market Intelligence Framework</div>
+                  <div style="font-size: 1.0625rem;font-weight:500;color:#ffffff;margin-top:4px;">Market Intelligence Framework</div>
                 </div>
-                <span style="font-size:12px;color:var(--color-dark-muted);">01 Base &uarr; 11 Apex</span>
+                <span style="font-size: 0.75rem;color:var(--color-dark-muted);">01 Base &uarr; 11 Apex</span>
               </div>
 
               <div class="tower-stack">
@@ -2786,8 +2866,11 @@
         <div class="editorial-hero-card reveal">
           <!-- Dummy Mentor Portrait Placeholder -->
           <figure class="mentor-portrait-figure">
-            <img src="assets/mentor-portrait.png" alt="Portrait of Renjith R Pillai, Chief Mentor at TRADE SCHOOL."
-              class="mentor-portrait-img" width="800" height="920" loading="lazy">
+            <img src="assets/mentor-portrait-840.jpg"
+              srcset="assets/mentor-portrait-420.jpg 420w, assets/mentor-portrait-640.jpg 640w, assets/mentor-portrait-840.jpg 840w"
+              sizes="(max-width: 840px) 280px, 420px"
+              alt="Portrait of Renjith R Pillai, Chief Mentor at TRADE SCHOOL."
+              class="mentor-portrait-img" width="840" height="966" loading="lazy" decoding="async">
           </figure>
 
           <div>
@@ -2867,19 +2950,19 @@
             <span class="t-eyebrow" style="color:var(--color-forest);opacity:0.78;">What we promise</span>
             <ul class="trust-box__list">
               <li>
-                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L7 13L14.5 5.5" /></svg>
+                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L7 13L14.5 5.5" /></svg>
                 <span>Live 1-on-1 Malayalam mentorship matched to your level</span>
               </li>
               <li>
-                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L7 13L14.5 5.5" /></svg>
+                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L7 13L14.5 5.5" /></svg>
                 <span>Direct guidance from 10+ year senior practitioners</span>
               </li>
               <li>
-                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L7 13L14.5 5.5" /></svg>
+                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L7 13L14.5 5.5" /></svg>
                 <span>Paper trading and honest journal reviews before live risk</span>
               </li>
               <li>
-                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L7 13L14.5 5.5" /></svg>
+                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5L7 13L14.5 5.5" /></svg>
                 <span>100% refund if you quit after assessment (no refund thereafter)</span>
               </li>
             </ul>
@@ -2889,19 +2972,19 @@
             <span class="t-eyebrow" style="color:var(--color-sienna);opacity:0.78;">What we never offer</span>
             <ul class="trust-box__list">
               <li>
-                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" /></svg>
+                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" /></svg>
                 <span>Profit claims, fixed returns, or win-rate promises</span>
               </li>
               <li>
-                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" /></svg>
+                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" /></svg>
                 <span>Stock tips, buy or sell calls, or Telegram alerts</span>
               </li>
               <li>
-                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" /></svg>
+                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" /></svg>
                 <span>Secret indicators or borrowed setups for every mood</span>
               </li>
               <li>
-                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" /></svg>
+                <svg class="trust-box__icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" /></svg>
                 <span>Any claim that education removes market uncertainty</span>
               </li>
             </ul>
@@ -3089,7 +3172,7 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="index.html" class="brand-mark" aria-label="TRADE SCHOOL Home">
-            <img src="assets/tradeschool-logo.png" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24">
+            <img src="assets/tradeschool-logo.png" srcset="assets/tradeschool-logo-446.png 446w, assets/tradeschool-logo.png 1024w" sizes="(max-width: 560px) 44vw, 223px" alt="TRADE SCHOOL" class="brand-logo" width="223" height="24" loading="lazy" decoding="async">
           </a>
           <p class="t-caption mt-12">TRADE SCHOOL is a financial education and human empowerment division of THC Institute, by The Happiness Company Business Solutions Pvt. Ltd.</p>
         </div>

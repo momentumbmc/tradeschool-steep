@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#121212">
+  <meta name="color-scheme" content="dark">
   <title>RRP &amp; Partners | Private Coaching in Financial Markets</title>
   <meta name="description"
     content="India's private one-on-one coaching practice in financial markets for high-earning individuals and business owners. Stop silent portfolio leaks, protect capital across economic cycles, and verify every financial decision yourself with 16-year practitioner Renjith R Pillai.">
@@ -24,32 +25,38 @@
        Dark Obsidian (#121212) -> Luminous Paper (#ffffff) -> Dark Obsidian
        ======================================================================== */
     html {
-      scroll-padding-top: 76px;
+      scroll-padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + var(--space-gap-sm));
     }
 
     body.pp-page {
       background-color: var(--color-dark-canvas);
       color: var(--color-dark-heading);
-      overscroll-behavior-y: none;
-      --pp-pad-card: clamp(18px, 3vw, 38px);
-      --pp-pad-panel: clamp(18px, 3.6vw, 44px);
-      --pp-gap: clamp(14px, 2vw, 24px);
+      --pp-pad-card: var(--space-pad-card);
+      --pp-pad-panel: var(--space-pad-panel);
+      --pp-gap: var(--space-gap-md);
     }
 
     /* Intrinsic Zero-Overflow Guard across all custom grid & flex children */
     .pp-panel__pane > *,
+    .pp-panel__bar > *,
     .pp-audit-grid > *,
+    .pp-audit-card__top > *,
     .pp-erosion-grid > *,
+    .pp-erosion-axis > *,
+    .pp-data-pillars > *,
     .pp-metrics-grid > *,
     .pp-wf-grid > *,
     .pp-wf-bento-tri > *,
+    .pp-wf-caption > *,
     .pp-pillars-top > *,
     .pp-principal-grid > *,
     .pp-advisory-diagram > *,
     .pp-steps-grid > *,
     .pp-pricing-band > *,
-    .pp-intake-grid > * {
+    .pp-intake-grid > *,
+    .pp-footer__top > * {
       min-width: 0;
+      overflow-wrap: break-word;
     }
 
     /* Fluid intrinsic SVG scaling inside custom chart/diagram frames */
@@ -102,7 +109,7 @@
     .pp-wordmark__script {
       font-family: "Allura", "Snell Roundhand", "Brush Script MT", cursive;
       font-weight: 400;
-      font-size: clamp(24px, 2.15vw, 31px);
+      font-size: clamp(1.5rem, 0.975rem + 1.07vw, 1.9375rem);
       line-height: 0.88;
       letter-spacing: 0.055em;
       padding-right: 0.08em;
@@ -114,7 +121,7 @@
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 400;
-      font-size: clamp(15px, 1.3vw, 18px);
+      font-size: clamp(0.9375rem, 0.6094rem + 0.6vw, 1.125rem);
       color: #e8b87d;
       line-height: 1;
       transition: color 0.3s var(--ease-steep);
@@ -123,7 +130,7 @@
     .pp-wordmark__partners {
       font-family: var(--font-sans);
       font-weight: 500;
-      font-size: clamp(10.5px, 0.92vw, 12px);
+      font-size: clamp(0.6562rem, 0.4266rem + 0.4vw, 0.75rem);
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: rgba(240, 240, 242, 0.88);
@@ -132,28 +139,28 @@
     }
 
     .pp-wordmark--compact .pp-wordmark__script {
-      font-size: 24px;
+      font-size: 1.5rem;
     }
 
     .pp-wordmark--compact .pp-wordmark__amp {
-      font-size: 14px;
+      font-size: 0.875rem;
     }
 
     .pp-wordmark--compact .pp-wordmark__partners {
-      font-size: 10px;
+      font-size: 0.625rem;
       letter-spacing: 0.2em;
     }
 
     .pp-wordmark--footer .pp-wordmark__script {
-      font-size: clamp(28px, 2.6vw, 35px);
+      font-size: clamp(1.75rem, 1.1375rem + 1.25vw, 2.1875rem);
     }
 
     .pp-wordmark--footer .pp-wordmark__amp {
-      font-size: clamp(17px, 1.5vw, 20px);
+      font-size: clamp(1.0625rem, 0.6906rem + 0.67vw, 1.25rem);
     }
 
     .pp-wordmark--footer .pp-wordmark__partners {
-      font-size: clamp(11.5px, 1.05vw, 13px);
+      font-size: clamp(0.7188rem, 0.4672rem + 0.45vw, 0.8125rem);
       letter-spacing: 0.24em;
     }
 
@@ -162,15 +169,20 @@
     }
 
     .pp-header .desktop-nav a {
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 430;
       color: var(--color-dark-secondary);
       padding: 8px 13px;
     }
 
-    .pp-header .desktop-nav a:hover,
     .pp-header .desktop-nav a.is-current {
       color: var(--color-white);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pp-header .desktop-nav a:hover {
+      color: var(--color-white);
+    }
     }
 
     .pp-header .desktop-nav a.is-current {
@@ -199,9 +211,14 @@
       color: #3f4450;
     }
 
-    .pp-header.is-light-surface .desktop-nav a:hover,
     .pp-header.is-light-surface .desktop-nav a.is-current {
       color: var(--color-ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pp-header.is-light-surface .desktop-nav a:hover {
+      color: var(--color-ink);
+    }
     }
 
     .pp-header.is-light-surface .desktop-nav a.is-current {
@@ -225,10 +242,10 @@
        ------------------------------------------------------------------------ */
     .pp-hero {
       position: relative;
-      padding-top: clamp(120px, 12vw, 162px);
+      padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + clamp(44px, 7vw, 94px));
       padding-bottom: clamp(72px, 8.5vw, 118px);
       background: linear-gradient(180deg, #161121 0%, var(--color-dark-canvas) 62%);
-      overflow: hidden;
+      overflow-x: clip;
       border-bottom: 1px solid var(--color-dark-edge);
     }
 
@@ -332,8 +349,10 @@
       transition: opacity 0.35s var(--ease-steep);
     }
 
-    .pp-spotlight-card:hover::after {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-spotlight-card:hover::after {
       opacity: 1;
+    }
     }
 
     .pp-spotlight-card > * {
@@ -364,7 +383,7 @@
       border: 1px solid rgba(255, 255, 255, 0.11);
       backdrop-filter: blur(10px);
       font-family: var(--font-sans);
-      font-size: clamp(11px, 1.15vw, 13px);
+      font-size: clamp(0.6875rem, 0.4469rem + 0.52vw, 0.8125rem);
       font-weight: 450;
       line-height: 1.35;
       letter-spacing: 0.02em;
@@ -399,7 +418,7 @@
     }
 
     .pp-hero .t-hero-sharp {
-      font-size: clamp(34px, 6vw, 76px);
+      font-size: clamp(2.125rem, 1.1688rem + 4.52vw, 4.75rem);
       line-height: 1.05;
       letter-spacing: -0.028em;
       color: var(--color-dark-heading);
@@ -424,7 +443,7 @@
       padding-top: 20px;
       border-top: 1px solid var(--color-dark-edge);
       max-width: 720px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       line-height: 1.6;
       color: var(--color-dark-muted);
     }
@@ -497,7 +516,7 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 500;
       letter-spacing: 0.085em;
       text-transform: uppercase;
@@ -541,7 +560,7 @@
       gap: 6px;
       padding: 7px 13px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 0.7812rem;
       font-weight: 500;
       color: rgba(255, 255, 255, 0.68);
       transition: color 0.22s var(--ease-steep), background-color 0.22s var(--ease-steep);
@@ -550,21 +569,28 @@
     }
 
     .pp-tab-num {
-      font-size: 10.5px;
+      font-size: 0.6562rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: rgba(232, 184, 125, 0.68);
       transition: color 0.22s var(--ease-steep);
     }
 
-    .pp-panel__tab:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-panel__tab:hover {
       color: #ffffff;
       background: rgba(255, 255, 255, 0.05);
     }
+    }
 
-    .pp-panel__tab:hover .pp-tab-num,
     .pp-panel__tab.is-active .pp-tab-num {
       color: #e8b87d;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pp-panel__tab:hover .pp-tab-num {
+      color: #e8b87d;
+    }
     }
 
     .pp-panel__tab.is-active {
@@ -598,7 +624,7 @@
     }
 
     .pp-panel__step-count {
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 500;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.06em;
@@ -622,11 +648,13 @@
       transition: background-color 0.2s var(--ease-steep), color 0.2s var(--ease-steep), border-color 0.2s var(--ease-steep), transform 0.2s var(--ease-steep);
     }
 
-    .pp-panel__nav-btn:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-panel__nav-btn:hover {
       background: rgba(255, 255, 255, 0.14);
       border-color: rgba(232, 184, 125, 0.45);
       color: #ffffff;
       transform: scale(1.04);
+    }
     }
 
     .pp-panel__body {
@@ -769,7 +797,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px 20px;
-      font-size: 12px;
+      font-size: 0.75rem;
       color: var(--color-dark-secondary);
     }
 
@@ -807,7 +835,7 @@
 
     .pp-readout-row__k {
       display: block;
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--color-dark-muted);
@@ -816,7 +844,7 @@
 
     .pp-readout-row__v {
       display: block;
-      font-size: 15px;
+      font-size: 0.9375rem;
       line-height: 1.48;
       color: var(--color-dark-heading);
       font-weight: 430;
@@ -824,7 +852,7 @@
 
     .pp-readout-row__v--serif {
       font-family: var(--font-serif);
-      font-size: 23px;
+      font-size: 1.4375rem;
       line-height: 1.24;
       letter-spacing: -0.015em;
       color: #ffffff;
@@ -836,7 +864,7 @@
       position: relative;
       background: var(--color-dark-canvas);
       color: var(--color-dark-heading);
-      overflow: hidden;
+      overflow-x: clip;
     }
 
     .pp-dark-band::before {
@@ -869,7 +897,7 @@
 
     .pp-body-dark {
       color: var(--color-dark-secondary);
-      font-size: 16.5px;
+      font-size: 1.0312rem;
       line-height: 1.66;
     }
 
@@ -899,9 +927,11 @@
       transition: border-color 0.25s var(--ease-steep), transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-steep);
     }
 
-    .pp-audit-card:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-audit-card:hover {
       border-color: rgba(255, 255, 255, 0.18);
       transform: translateY(-3px);
+    }
     }
 
     .pp-audit-card.is-verified {
@@ -947,7 +977,7 @@
 
     .pp-audit-card__num {
       font-family: var(--font-serif);
-      font-size: 24px;
+      font-size: 1.5rem;
       line-height: 1;
       color: var(--color-dark-heading-muted);
       font-variant-numeric: tabular-nums;
@@ -962,15 +992,17 @@
       border-radius: var(--radius-pill);
       border: 1px solid rgba(255, 255, 255, 0.13);
       background: rgba(255, 255, 255, 0.04);
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 450;
       color: var(--color-dark-secondary);
       transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease-spring);
     }
 
-    .pp-audit-toggle:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-audit-toggle:hover {
       border-color: rgba(255, 255, 255, 0.28);
       color: #ffffff;
+    }
     }
 
     .pp-audit-toggle:active {
@@ -984,7 +1016,7 @@
     }
 
     .pp-audit-card__q {
-      font-size: clamp(16px, 1.35vw, 17.5px);
+      font-size: clamp(1rem, 0.65rem + 0.55vw, 1.0938rem);
       line-height: 1.6;
       color: var(--color-dark-heading);
       font-weight: 430;
@@ -1013,7 +1045,7 @@
     }
 
     .pp-audit-meter__label {
-      font-size: 12px;
+      font-size: 0.75rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--color-dark-muted);
@@ -1045,7 +1077,7 @@
     .pp-perspective-box__closing {
       margin-top: 22px;
       font-family: var(--font-serif);
-      font-size: clamp(22px, 2.2vw, 28px);
+      font-size: clamp(1.375rem, 0.8938rem + 1.08vw, 1.75rem);
       line-height: 1.3;
       letter-spacing: -0.015em;
       color: var(--color-white);
@@ -1081,7 +1113,7 @@
 
     .pp-erosion-title {
       font-family: var(--font-serif);
-      font-size: clamp(20px, 2vw, 25px);
+      font-size: clamp(1.25rem, 0.8125rem + 0.96vw, 1.5625rem);
       line-height: 1.24;
       color: #ffffff;
       letter-spacing: -0.015em;
@@ -1114,15 +1146,15 @@
     .pp-erosion-axis {
       margin-top: 12px;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       align-items: center;
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       color: var(--color-dark-muted);
       font-variant-numeric: tabular-nums;
     }
 
     .pp-axis-btn {
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 450;
       color: var(--color-dark-muted);
       padding: 4px 8px;
@@ -1132,9 +1164,11 @@
       justify-self: center;
     }
 
-    .pp-axis-btn:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-axis-btn:hover {
       color: #ffffff;
       background: rgba(255, 255, 255, 0.05);
+    }
     }
 
     .pp-axis-btn.is-active {
@@ -1156,7 +1190,7 @@
 
     .pp-erosion-stat__kicker {
       display: block;
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -1167,7 +1201,7 @@
     .pp-erosion-stat__num {
       display: block;
       font-family: var(--font-serif);
-      font-size: clamp(32px, 3vw, 42px);
+      font-size: clamp(2rem, 1.3rem + 1.51vw, 2.625rem);
       line-height: 1;
       letter-spacing: -0.025em;
       color: #ffffff;
@@ -1177,7 +1211,7 @@
     .pp-erosion-stat__label {
       display: block;
       margin-top: 6px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       line-height: 1.48;
       color: var(--color-dark-secondary);
     }
@@ -1190,7 +1224,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px 18px;
-      font-size: 12px;
+      font-size: 0.75rem;
       color: var(--color-dark-muted);
     }
 
@@ -1216,15 +1250,17 @@
       transition: border-color 0.25s var(--ease-steep), transform 0.3s var(--ease-spring);
     }
 
-    .pp-metric-card:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-metric-card:hover {
       border-color: rgba(255, 255, 255, 0.18);
       transform: translateY(-3px);
+    }
     }
 
     .pp-metric-card__num {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(46px, 4.3vw, 62px);
+      font-size: clamp(2.875rem, 1.8688rem + 2.23vw, 3.875rem);
       line-height: 1;
       letter-spacing: -0.03em;
       color: var(--color-white);
@@ -1259,7 +1295,7 @@
 
     .pp-data-pillars {
       display: grid;
-      grid-template-columns: repeat(10, 1fr);
+      grid-template-columns: repeat(10, minmax(0, 1fr));
       gap: 5px;
       height: 14px;
     }
@@ -1285,14 +1321,14 @@
       display: flex;
       justify-content: space-between;
       gap: 8px;
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       color: var(--color-dark-muted);
       font-variant-numeric: tabular-nums;
     }
 
     .pp-metric-card__desc {
       margin-top: 16px;
-      font-size: 15px;
+      font-size: 0.9375rem;
       line-height: 1.56;
       color: var(--color-dark-secondary);
     }
@@ -1300,7 +1336,7 @@
     .pp-metric-card__source {
       padding-top: 14px;
       border-top: 1px solid var(--color-dark-edge);
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 450;
       letter-spacing: 0.045em;
       text-transform: uppercase;
@@ -1333,7 +1369,7 @@
     /* Animated Steep Multi-Orb Pastel Mesh Backdrop (Reusing index.html orbs) */
     .pp-light--dawn {
       background: #f8f7f9;
-      overflow: hidden;
+      overflow-x: clip;
     }
 
     .pp-pastel-bg {
@@ -1409,7 +1445,7 @@
 
     .pp-light .t-body {
       color: #373c47;
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.66;
     }
 
@@ -1440,9 +1476,12 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(20, 22, 25, 0.09);
-      border-radius: 26px;
+      border-radius: var(--radius-fluid);
       box-shadow: var(--shadow-artifact-lg);
-      overflow: hidden;
+      overflow-x: auto;
+      overflow-y: visible;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
     }
 
     .pp-light .editorial-table thead th {
@@ -1543,7 +1582,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 500;
       color: #ffffff;
       letter-spacing: -0.01em;
@@ -1567,7 +1606,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 450;
       color: #f4f4f6;
       text-align: left;
@@ -1576,11 +1615,13 @@
       transition: background-color 0.25s var(--ease-steep), border-color 0.25s var(--ease-steep), transform 0.25s var(--ease-spring), opacity 0.25s var(--ease-steep), box-shadow 0.25s var(--ease-steep);
     }
 
-    .pp-wf-pill:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-wf-pill:hover {
       background: rgba(255, 255, 255, 0.12);
       border-color: rgba(232, 184, 125, 0.5);
       transform: translateX(3px);
       color: #ffffff;
+    }
     }
 
     .pp-wf-pill.is-selected {
@@ -1663,7 +1704,7 @@
     }
 
     .pp-wf-subtitle {
-      font-size: 15px;
+      font-size: 0.9375rem;
       color: rgba(255, 255, 255, 0.72);
       margin-top: 4px;
       margin-bottom: 24px;
@@ -1677,19 +1718,19 @@
 
     .pp-wf-bento-top,
     .pp-wf-bento-cell {
-      border-radius: 14px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.065);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #f4f4f6;
       text-align: center;
       cursor: pointer;
-      transition: background-color 0.25s var(--ease-steep), border-color 0.25s var(--ease-steep), transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-steep);
+      transition: background-color 200ms var(--ease-steep), border-color 200ms var(--ease-steep), transform 220ms var(--ease-spring);
     }
 
     .pp-wf-bento-top {
       width: 100%;
       padding: 24px 18px;
-      font-size: 14.5px;
+      font-size: 0.9062rem;
       font-weight: 480;
     }
 
@@ -1705,19 +1746,27 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 450;
       line-height: 1.32;
     }
 
-    .pp-wf-bento-top:hover,
-    .pp-wf-bento-cell:hover,
     .pp-wf-bento-top.is-active,
     .pp-wf-bento-cell.is-active {
       background: rgba(255, 255, 255, 0.13);
       border-color: rgba(232, 184, 125, 0.58);
       box-shadow: 0 12px 28px -12px rgba(167, 139, 250, 0.4);
       color: #ffffff;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pp-wf-bento-top:hover,
+      .pp-wf-bento-cell:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(232, 184, 125, 0.58);
+      box-shadow: 0 12px 28px -12px rgba(167, 139, 250, 0.4);
+      color: #ffffff;
+    }
     }
 
     .pp-wf-right {
@@ -1731,7 +1780,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 14.5px;
+      font-size: 0.9062rem;
       font-weight: 500;
       color: #ffffff;
       letter-spacing: -0.01em;
@@ -1739,12 +1788,14 @@
 
     .pp-wf-out-card {
       width: 100%;
-      border-radius: 22px;
+      --pp-r-out: 22px;
+      --pp-pad-out: 14px;
+      border-radius: var(--pp-r-out);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.036) 100%);
       border: 1px solid rgba(255, 255, 255, 0.13);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      padding: 18px 16px;
+      padding: 16px var(--pp-pad-out);
       box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
@@ -1756,12 +1807,12 @@
       align-items: center;
       gap: 9px;
       padding: 8px 7px;
-      border-radius: 10px;
-      font-size: 12.5px;
+      border-radius: calc(var(--pp-r-out) - var(--pp-pad-out));
+      font-size: 0.7812rem;
       font-weight: 450;
       line-height: 1.25;
       color: #f4f4f6;
-      transition: background-color 0.25s var(--ease-steep), color 0.25s var(--ease-steep), opacity 0.25s var(--ease-steep);
+      transition: background-color 200ms var(--ease-steep), color 200ms var(--ease-steep), opacity 200ms var(--ease-steep);
     }
 
     .pp-wf-out-item svg {
@@ -1834,7 +1885,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px 18px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       line-height: 1.5;
       color: rgba(255, 255, 255, 0.84);
     }
@@ -1849,7 +1900,7 @@
 
     .pp-wf-caption__tag {
       color: #e8b87d;
-      font-size: 12px;
+      font-size: 0.75rem;
       white-space: nowrap;
     }
 
@@ -1901,39 +1952,53 @@
       background: #effaf8;
     }
 
-    .pp-pillar-card:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-pillar-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-artifact);
     }
+    }
 
-    .pp-pillar-card--sky:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-pillar-card--sky:hover {
       background: #e4effe;
       border-color: rgba(25, 65, 104, 0.14);
     }
+    }
 
-    .pp-pillar-card--mint:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-pillar-card--mint:hover {
       background: #e2f5e8;
       border-color: rgba(31, 71, 32, 0.14);
     }
+    }
 
-    .pp-pillar-card--peach:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-pillar-card--peach:hover {
       background: #fde9dc;
       border-color: rgba(93, 42, 26, 0.14);
     }
+    }
 
-    .pp-pillar-card--lavender:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-pillar-card--lavender:hover {
       background: #ece6fb;
       border-color: rgba(77, 47, 135, 0.14);
     }
+    }
 
-    .pp-pillar-card--cream:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-pillar-card--cream:hover {
       background: #f5eed4;
       border-color: rgba(93, 42, 26, 0.14);
     }
+    }
 
-    .pp-pillar-card--teal:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-pillar-card--teal:hover {
       background: #dcf4f0;
       border-color: rgba(20, 82, 74, 0.14);
+    }
     }
 
     .pp-geo-stage {
@@ -1952,13 +2017,15 @@
       transition: transform 0.45s var(--ease-expo);
     }
 
-    .pp-pillar-card:hover .pp-geo-stage svg {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-pillar-card:hover .pp-geo-stage svg {
       transform: translateY(-2px) scale(1.02);
+    }
     }
 
     .pp-pillar-card__index {
       font-family: var(--font-serif);
-      font-size: 24px;
+      font-size: 1.5rem;
       line-height: 1;
       color: #484d59;
       font-variant-numeric: tabular-nums;
@@ -1980,7 +2047,7 @@
     .pp-gov-lower {
       position: relative;
       padding: clamp(56px, 6.8vw, 92px) 0 clamp(76px, 9vw, 124px);
-      overflow: hidden;
+      overflow-x: clip;
       background: #f8f7fa;
     }
 
@@ -2034,7 +2101,7 @@
 
     .pp-portrait-media {
       position: relative;
-      border-radius: 24px;
+      border-radius: 18px;
       overflow: hidden;
       background: #1c1c20;
       box-shadow: 0 28px 54px -20px rgba(25, 65, 104, 0.34);
@@ -2053,7 +2120,7 @@
     .pp-portrait-caption {
       padding: 16px 6px 0;
       text-align: center;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       line-height: 1.48;
       color: var(--color-navy);
       font-weight: 500;
@@ -2071,8 +2138,10 @@
       margin: clamp(28px, 3.6vw, 40px) auto 0;
       background: var(--color-white);
       border: 1px solid rgba(20, 22, 25, 0.08);
-      border-radius: 26px;
-      padding: clamp(20px, 3vw, 30px);
+      --pp-r-adv: 28px;
+      --pp-pad-adv: clamp(16px, 2.2vw, 20px);
+      border-radius: var(--pp-r-adv);
+      padding: var(--pp-pad-adv);
       box-shadow: var(--shadow-artifact);
       display: grid;
       grid-template-columns: minmax(0, 1fr) 28px 168px 28px minmax(0, 1fr);
@@ -2087,7 +2156,7 @@
     }
 
     .pp-adv-box {
-      border-radius: 20px;
+      border-radius: max(10px, calc(var(--pp-r-adv) - var(--pp-pad-adv)));
       padding: 24px 22px 22px;
       border: 1px solid rgba(25, 65, 104, 0.1);
       background: #f3f7fe;
@@ -2105,7 +2174,7 @@
 
     .pp-adv-box__title {
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 1.375rem;
       line-height: 1.2;
       margin-top: 12px;
       color: var(--color-ink);
@@ -2121,7 +2190,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       line-height: 1.45;
       color: var(--color-navy);
     }
@@ -2133,7 +2202,7 @@
     .pp-adv-hub {
       text-align: center;
       padding: 18px 14px;
-      border-radius: 20px;
+      border-radius: max(10px, calc(var(--pp-r-adv, 28px) - var(--pp-pad-adv, 18px)));
       background: var(--color-white);
       border: 1.5px solid var(--color-ink);
       box-shadow: 0 12px 28px -12px rgba(20, 22, 25, 0.18);
@@ -2142,7 +2211,7 @@
 
     .pp-adv-hub__kicker {
       display: block;
-      font-size: 10px;
+      font-size: 0.625rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -2152,14 +2221,14 @@
     .pp-adv-hub__title {
       display: block;
       font-family: var(--font-serif);
-      font-size: 20px;
+      font-size: 1.25rem;
       color: var(--color-ink);
       margin-top: 4px;
     }
 
     .pp-adv-hub__sub {
       display: block;
-      font-size: 12px;
+      font-size: 0.75rem;
       color: #3f4450;
       margin-top: 2px;
     }
@@ -2174,7 +2243,7 @@
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(20, 22, 25, 0.09);
       box-shadow: var(--shadow-artifact);
-      font-size: 15.5px;
+      font-size: 0.9688rem;
       line-height: 1.58;
       color: var(--color-ink);
       display: flex;
@@ -2227,18 +2296,24 @@
       color: #2f343e;
     }
 
-    .pp-step-card:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-step-card:hover {
       transform: translateY(-4px);
       background: #ffffff;
       box-shadow: var(--shadow-artifact-lg);
     }
-
-    .pp-step-card--mint:hover {
-      background: #eef9f1;
     }
 
-    .pp-step-card--sky:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-step-card--mint:hover {
+      background: #eef9f1;
+    }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pp-step-card--sky:hover {
       background: #edf4fe;
+    }
     }
 
     .pp-step-card__head {
@@ -2255,7 +2330,7 @@
     }
 
     .pp-step-pill {
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 500;
       padding: 4px 11px;
       border-radius: var(--radius-pill);
@@ -2322,7 +2397,7 @@
     }
 
     .pp-pricing-chip {
-      font-size: 12.5px;
+      font-size: 0.7812rem;
       font-weight: 480;
       padding: 6px 13px;
       border-radius: var(--radius-pill);
@@ -2340,7 +2415,7 @@
       position: relative;
       background: var(--color-dark-canvas);
       color: var(--color-dark-heading);
-      overflow: hidden;
+      overflow-x: clip;
     }
 
     .pp-closing__glow {
@@ -2414,10 +2489,16 @@
       animation: ppDoorHaloPulse 7.8s ease-in-out infinite;
     }
 
-    .pp-door-stage:hover .pp-door-halo,
     .pp-door-stage.is-held-open .pp-door-halo {
       animation: none;
       opacity: 0.95;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pp-door-stage:hover .pp-door-halo {
+      animation: none;
+      opacity: 0.95;
+    }
     }
 
     @keyframes ppDoorHaloPulse {
@@ -2472,10 +2553,16 @@
       animation: ppSteepDoorSwing 7.8s cubic-bezier(0.45, 0.04, 0.25, 1) infinite;
     }
 
-    .pp-door-stage:hover .pp-door-leaf,
     .pp-door-stage.is-held-open .pp-door-leaf {
       animation: none;
       transform: rotateY(64deg);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pp-door-stage:hover .pp-door-leaf {
+      animation: none;
+      transform: rotateY(64deg);
+    }
     }
 
     @keyframes ppSteepDoorSwing {
@@ -2633,7 +2720,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px 12px;
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: rgba(242, 244, 250, 0.9);
@@ -2674,7 +2761,7 @@
     }
 
     .pp-zcal-prompt-pill {
-      font-size: 12px;
+      font-size: 0.75rem;
       padding: 5px 12px;
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.05);
@@ -2694,7 +2781,7 @@
     }
 
     .pp-intake-kicker {
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -2722,10 +2809,12 @@
       transition: border-color 0.25s var(--ease-steep), background-color 0.25s var(--ease-steep), transform 0.25s var(--ease-spring);
     }
 
-    .pp-intake-item:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-intake-item:hover {
       background: rgba(255, 255, 255, 0.085);
       border-color: rgba(232, 184, 125, 0.46);
       transform: translateY(-2px);
+    }
     }
 
     .pp-intake-item__head {
@@ -2737,7 +2826,7 @@
 
     .pp-intake-item__num {
       font-family: var(--font-serif);
-      font-size: 18px;
+      font-size: 1.125rem;
       line-height: 1;
       color: #e8b87d;
       font-variant-numeric: tabular-nums;
@@ -2751,7 +2840,7 @@
     }
 
     .pp-intake-item__title {
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 500;
       line-height: 1.38;
       color: var(--color-dark-heading);
@@ -2768,20 +2857,22 @@
     .pp-zcal-cta {
       height: 52px;
       padding: 0 30px;
-      font-size: 16px;
+      font-size: 1rem;
       font-weight: 500;
       box-shadow: 0 14px 34px -10px rgba(255, 255, 255, 0.22);
       transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-steep), opacity 0.2s var(--ease-steep);
     }
 
-    .pp-zcal-cta:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pp-zcal-cta:hover {
       transform: translateY(-2px);
       box-shadow: 0 18px 40px -10px rgba(232, 184, 125, 0.34);
       opacity: 0.96;
     }
+    }
 
     .pp-zcal-mount__micro {
-      font-size: 14px;
+      font-size: 0.875rem;
       line-height: 1.55;
       color: rgba(232, 236, 244, 0.84);
       max-width: 500px;
@@ -2796,7 +2887,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px 20px;
-      font-size: 12px;
+      font-size: 0.75rem;
       color: rgba(212, 216, 228, 0.74);
     }
 
@@ -2812,54 +2903,6 @@
       border-radius: 50%;
       background: #e8b87d;
       opacity: 0.85;
-    }
-
-    @media (max-width: 1080px) {
-      .pp-zcal-stage {
-        min-height: 540px;
-        padding: clamp(24px, 3.2vw, 34px);
-      }
-
-      .pp-zcal-stage__bg {
-        object-position: 70% center;
-      }
-
-      .pp-zcal-shell {
-        width: min(100%, 560px);
-      }
-    }
-
-    @media (max-width: 860px) {
-      .pp-zcal-stage {
-        min-height: auto;
-        justify-content: center;
-        padding: clamp(18px, 4vw, 30px);
-      }
-
-      .pp-zcal-stage__bg {
-        object-position: 72% 24%;
-        opacity: 0.62;
-      }
-
-      .pp-zcal-shell {
-        width: 100%;
-        max-width: 600px;
-      }
-    }
-
-    @media (max-width: 680px) {
-      .pp-zcal-stage {
-        padding: 14px;
-        border-radius: 18px;
-      }
-
-      .pp-intake-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .pp-zcal-cta {
-        width: 100%;
-      }
     }
 
     /* Standalone Corporate Governance Footer */
@@ -2881,7 +2924,7 @@
     }
 
     .pp-footer__entity {
-      font-size: 14px;
+      font-size: 0.875rem;
       line-height: 1.55;
       color: var(--color-dark-secondary);
       max-width: 620px;
@@ -2898,8 +2941,34 @@
       margin-top: 28px;
       padding-top: 20px;
       border-top: 1px solid var(--color-dark-edge);
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: var(--color-dark-muted);
+    }
+
+    /* Native Touch Press Feedback & Selection Hygiene */
+    .pp-wordmark {
+      min-block-size: 44px;
+    }
+
+    .pp-panel__tab,
+    .pp-panel__nav-btn,
+    .pp-audit-toggle,
+    .pp-wf-pill,
+    .pp-axis-btn,
+    .pp-zcal-cta {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .pp-panel__tab:active,
+    .pp-panel__nav-btn:active,
+    .pp-audit-toggle:active,
+    .pp-wf-pill:active,
+    .pp-axis-btn:active,
+    .pp-zcal-cta:active {
+      opacity: 0.84;
+      transform: scale(0.975);
     }
 
     /* ------------------------------------------------------------------------
@@ -2910,11 +2979,146 @@
       display: none;
     }
 
+    /* ------------------------------------------------------------------------
+       Monotonic Intrinsic Responsive Craft & Native Mobile Ergonomics
+       (1080px -> 960px -> 920px -> 860px -> 768px -> 680px -> 560px -> 420px)
+       ------------------------------------------------------------------------ */
+    @media (hover: none) {
+      .pp-spotlight-card::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .pp-zcal-stage {
+        min-height: 540px;
+        padding: var(--space-pad-card);
+      }
+
+      .pp-zcal-stage__bg {
+        object-position: 70% center;
+      }
+
+      .pp-zcal-shell {
+        width: min(100%, 560px);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .pp-panel__pane.is-active,
+      .pp-erosion-grid,
+      .pp-principal-grid,
+      .pp-pricing-band {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pp-principal-grid .pp-portrait-card {
+        order: -1;
+        max-width: min(280px, 78vw);
+      }
+
+      .pp-erosion-stats {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-left: 0;
+        padding-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pp-advisory-diagram {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      /* Transform horizontal CA connector into clean vertical dashed flow on stacked screens */
+      .pp-adv-connector {
+        width: 1.5px;
+        height: 22px;
+        margin: 0 auto;
+        background: repeating-linear-gradient(180deg, rgba(20, 22, 25, 0.36) 0 4px, transparent 4px 8px);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .pp-wf-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-gap-sm);
+      }
+
+      .pp-wf-connectors {
+        display: none;
+      }
+
+      .pp-wf-v-connector {
+        display: block;
+      }
+
+      .pp-wf-sources {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .pp-wf-pill {
+        width: auto;
+        min-block-size: 44px;
+        height: auto;
+        padding: 8px 14px 8px 10px;
+        font-size: 0.7812rem;
+      }
+
+      .pp-wf-pill.is-selected,
+      .pp-wireframe.is-filtered .pp-wf-pill.is-lit {
+        transform: translateY(-1px);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .pp-wf-pill:hover {
+          transform: translateY(-1px);
+        }
+      }
+
+      .pp-wf-hub {
+        min-height: auto;
+        padding: var(--space-pad-card);
+      }
+
+      .pp-wf-out-card {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+        gap: 6px 12px;
+      }
+
+      .pp-wf-out-sep {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .pp-zcal-stage {
+        min-height: auto;
+        justify-content: center;
+        padding: var(--space-pad-card);
+      }
+
+      .pp-zcal-stage__bg {
+        object-position: 72% 24%;
+        opacity: 0.62;
+      }
+
+      .pp-zcal-shell {
+        width: 100%;
+        max-width: 600px;
+      }
+    }
+
     @media (max-width: 768px) {
       .pp-mobile-dock {
         position: fixed;
-        left: max(12px, env(safe-area-inset-left, 0px));
-        right: max(12px, env(safe-area-inset-right, 0px));
+        left: max(var(--gutter), env(safe-area-inset-left, 0px));
+        right: max(var(--gutter), env(safe-area-inset-right, 0px));
         bottom: calc(12px + env(safe-area-inset-bottom, 0px));
         z-index: 55;
         display: flex;
@@ -2931,7 +3135,7 @@
         opacity: 0;
         pointer-events: none;
         transform: translate3d(0, 22px, 0);
-        transition: opacity 0.3s var(--ease-steep), transform 0.35s var(--ease-expo), background-color 0.3s var(--ease-steep), border-color 0.3s var(--ease-steep);
+        transition: opacity 0.25s var(--ease-steep), transform 0.28s var(--ease-spring), background-color 0.25s var(--ease-steep), border-color 0.25s var(--ease-steep);
       }
 
       .pp-mobile-dock.is-visible {
@@ -2947,7 +3151,7 @@
       }
 
       .pp-mobile-dock__title {
-        font-size: 13px;
+        font-size: 0.8125rem;
         font-weight: 500;
         line-height: 1.2;
         color: #ffffff;
@@ -2957,7 +3161,7 @@
       }
 
       .pp-mobile-dock__sub {
-        font-size: 11px;
+        font-size: 0.6875rem;
         line-height: 1.25;
         color: var(--color-dark-secondary);
         white-space: nowrap;
@@ -2966,10 +3170,10 @@
       }
 
       .pp-mobile-dock__cta {
-        min-height: 40px;
-        height: 40px;
-        padding: 0 16px;
-        font-size: 13px;
+        min-block-size: 44px;
+        height: auto;
+        padding: 10px 16px;
+        font-size: 0.8125rem;
         font-weight: 500;
         flex-shrink: 0;
       }
@@ -2993,113 +3197,7 @@
         color: #ffffff;
         border-color: var(--color-ink);
       }
-    }
 
-    /* ------------------------------------------------------------------------
-       Intrinsic Responsive Craft & Native Mobile Ergonomics (320px -> 1920px+)
-       ------------------------------------------------------------------------ */
-    @media (hover: none) {
-      .pp-spotlight-card::after {
-        display: none;
-      }
-
-      .pp-audit-card:hover,
-      .pp-metric-card:hover,
-      .pp-pillar-card:hover,
-      .pp-step-card:hover,
-      .pp-intake-item:hover,
-      .pp-zcal-cta:hover {
-        transform: none;
-      }
-    }
-
-    @media (max-width: 960px) {
-      .pp-panel__pane.is-active,
-      .pp-erosion-grid,
-      .pp-principal-grid,
-      .pp-pricing-band {
-        grid-template-columns: 1fr;
-      }
-
-      .pp-principal-grid .pp-portrait-card {
-        order: -1;
-        max-width: min(280px, 78vw);
-      }
-
-      .pp-erosion-stats {
-        border-left: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        padding-left: 0;
-        padding-top: 22px;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .pp-advisory-diagram {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      /* Transform horizontal CA connector into clean vertical dashed flow on stacked screens */
-      .pp-adv-connector {
-        width: 1.5px;
-        height: 22px;
-        margin: 0 auto;
-        background: repeating-linear-gradient(180deg, rgba(20, 22, 25, 0.36) 0 4px, transparent 4px 8px);
-      }
-    }
-
-    @media (max-width: 920px) {
-      .pp-wf-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .pp-wf-connectors {
-        display: none;
-      }
-
-      .pp-wf-v-connector {
-        display: block;
-      }
-
-      .pp-wf-sources {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-      }
-
-      .pp-wf-pill {
-        width: auto;
-        height: 38px;
-        padding: 0 12px 0 8px;
-        font-size: 12.5px;
-      }
-
-      .pp-wf-pill:hover,
-      .pp-wf-pill.is-selected,
-      .pp-wireframe.is-filtered .pp-wf-pill.is-lit {
-        transform: translateY(-1px);
-      }
-
-      .pp-wf-hub {
-        min-height: auto;
-        padding: clamp(20px, 4vw, 28px) clamp(16px, 3.6vw, 24px);
-      }
-
-      .pp-wf-out-card {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
-        gap: 6px 12px;
-      }
-
-      .pp-wf-out-sep {
-        display: none;
-      }
-    }
-
-    @media (max-width: 768px) {
       .pp-footer {
         padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
       }
@@ -3111,7 +3209,7 @@
 
       .pp-panel__id {
         width: auto;
-        font-size: 9.5px;
+        font-size: 0.5938rem;
         letter-spacing: 0.055em;
         gap: 7px;
       }
@@ -3120,18 +3218,22 @@
         display: contents;
       }
 
-      /* Native App-Like Touch-Snap Segmented Pill Rail */
+      /* Native App-Like Touch-Snap Segmented Pill Rail with Trailing Fade Affordance */
       .pp-panel__tabs {
         order: 3;
         width: 100%;
         justify-content: flex-start;
         overflow-x: auto;
+        overscroll-behavior-x: contain;
         -webkit-overflow-scrolling: touch;
         scroll-snap-type: x proximity;
+        scroll-padding-inline: var(--space-gap-sm);
         flex-wrap: nowrap;
-        gap: 4px;
-        padding: 4px;
+        gap: 8px;
+        padding: 4px 28px 4px 4px;
         scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%);
       }
 
       .pp-panel__tabs::-webkit-scrollbar {
@@ -3142,38 +3244,42 @@
         white-space: nowrap;
         flex: 0 0 auto;
         scroll-snap-align: start;
-        min-height: 36px;
+        min-block-size: 44px;
         display: inline-flex;
         align-items: center;
-        padding: 7px 12px;
-        font-size: 12px;
+        padding: 10px 14px;
+        font-size: 0.75rem;
       }
 
       .pp-panel__arrows {
         display: inline-flex;
+        align-items: center;
         order: 2;
-        gap: 4px;
+        gap: 8px;
       }
 
       .pp-panel__nav-btn {
-        width: 26px;
-        height: 26px;
+        width: 44px;
+        height: 44px;
+        min-inline-size: 44px;
+        min-block-size: 44px;
       }
 
       .pp-panel__step-count {
-        font-size: 10px;
-        min-width: 26px;
+        font-size: 0.6875rem;
+        min-width: 28px;
       }
 
       /* Native 44px Touch Ergonomics on Interactive Controls */
       .pp-audit-toggle {
-        min-height: 40px;
-        padding: 8px 14px;
+        min-block-size: 44px;
+        padding: 10px 14px;
       }
 
       .pp-axis-btn {
-        min-height: 40px;
-        padding: 6px 8px;
+        min-block-size: 44px;
+        min-inline-size: 44px;
+        padding: 8px 6px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -3181,21 +3287,22 @@
 
       .pp-wf-bento-top,
       .pp-wf-bento-cell {
-        min-height: 48px;
+        min-block-size: 48px;
       }
 
       .pp-principal-showcase {
-        border-radius: 24px;
-        padding: clamp(22px, 5vw, 34px);
+        border-radius: var(--radius-fluid);
+        padding: var(--space-pad-card);
       }
 
       .pp-wireframe {
-        border-radius: 22px;
-        padding: clamp(22px, 5vw, 32px) clamp(16px, 4vw, 24px);
+        border-radius: var(--radius-fluid);
+        padding: var(--space-pad-card) var(--space-gap-md);
       }
 
       /* Ensure light-section stacked mobile tables render crisp elevated cards */
       .pp-light .table-scroll {
+        overflow: visible;
         background: transparent;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
@@ -3240,10 +3347,29 @@
       }
     }
 
+    @media (max-width: 680px) {
+      .pp-zcal-stage {
+        padding: 12px;
+        border-radius: 22px;
+      }
+
+      .pp-zcal-shell {
+        border-radius: 10px;
+      }
+
+      .pp-intake-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pp-zcal-cta {
+        width: 100%;
+      }
+    }
+
     @media (max-width: 560px) {
       .pp-hero {
-        padding-top: clamp(92px, 24vw, 114px);
-        padding-bottom: 52px;
+        padding-block-start: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + clamp(24px, 6vw, 44px));
+        padding-block-end: 52px;
       }
 
       .pp-hero__copy {
@@ -3273,11 +3399,11 @@
 
       .pp-erosion-stats,
       .pp-wf-bento-tri {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .pp-wf-bento-cell {
-        min-height: 48px;
+        min-block-size: 48px;
         padding: 13px 12px;
       }
 
@@ -3287,12 +3413,12 @@
 
       .pp-note-strip {
         padding: 18px 18px;
-        font-size: 14.5px;
+        font-size: 0.9062rem;
       }
 
       .pp-zcal-chrome {
         padding: 14px 18px;
-        font-size: 11px;
+        font-size: 0.6875rem;
       }
 
       .pp-zcal-mount {
@@ -3302,7 +3428,7 @@
 
       .pp-zcal-cta {
         width: 100%;
-        min-height: 50px;
+        min-block-size: 50px;
         height: auto;
         padding: 14px 20px;
         white-space: normal;
@@ -3315,15 +3441,15 @@
       }
 
       .pp-wordmark__script {
-        font-size: 22px;
+        font-size: 1.375rem;
       }
 
       .pp-wordmark__amp {
-        font-size: 13.5px;
+        font-size: 0.8438rem;
       }
 
       .pp-wordmark__partners {
-        font-size: 9.5px;
+        font-size: 0.5938rem;
         letter-spacing: 0.16em;
       }
 
@@ -3337,8 +3463,8 @@
       .pp-step-card,
       .pp-erosion-card,
       .pp-perspective-box {
-        padding: 20px 18px;
-        border-radius: 20px;
+        padding: var(--space-pad-card);
+        border-radius: var(--radius-fluid);
       }
     }
 
@@ -3442,8 +3568,7 @@
         <a href="#schedule" class="btn btn--primary btn--sm">Schedule a Call</a>
         <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false"
           aria-controls="mobile-drawer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-            stroke-linecap="round">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M3 6H17M3 10H17M3 14H17" />
           </svg>
         </button>
@@ -3461,8 +3586,7 @@
           <span class="pp-wordmark__partners">Partners</span>
         </a>
         <button id="mobile-close-btn" class="mobile-menu-btn" style="display:inline-flex" aria-label="Close menu">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-            stroke-linecap="round">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M5 5L15 15M15 5L5 15" />
           </svg>
         </button>
@@ -3539,11 +3663,11 @@
 
               <div class="pp-panel__arrows" aria-label="Cycle analytical lenses">
                 <button type="button" class="pp-panel__nav-btn" id="pp-console-prev" aria-label="Previous lens">
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5L5 7l3.5 3.5"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5L5 7l3.5 3.5"/></svg>
                 </button>
                 <span class="pp-panel__step-count" id="pp-console-count" aria-live="polite">1 / 3</span>
                 <button type="button" class="pp-panel__nav-btn" id="pp-console-next" aria-label="Next lens">
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5L9 7l-3.5 3.5"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5L9 7l-3.5 3.5"/></svg>
                 </button>
               </div>
             </div>
@@ -3798,7 +3922,7 @@
             <div class="pp-audit-card__top">
               <div class="pp-audit-card__id">
                 <span class="pp-audit-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                     <path d="M3 19c5-1 10-5 18-13" />
                     <path d="M3 19c6 0 12-2 18-6" stroke-dasharray="3 3" opacity="0.65" />
                   </svg>
@@ -3806,7 +3930,7 @@
                 <span class="pp-audit-card__num" aria-hidden="true">01</span>
               </div>
               <button type="button" class="pp-audit-toggle" data-audit-btn="1" aria-pressed="false">
-                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" /></svg>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" /></svg>
                 <span>Mark verified</span>
               </button>
             </div>
@@ -3820,7 +3944,7 @@
             <div class="pp-audit-card__top">
               <div class="pp-audit-card__id">
                 <span class="pp-audit-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                     <circle cx="9.5" cy="12" r="5.5" />
                     <circle cx="14.5" cy="12" r="5.5" opacity="0.7" />
                   </svg>
@@ -3828,7 +3952,7 @@
                 <span class="pp-audit-card__num" aria-hidden="true">02</span>
               </div>
               <button type="button" class="pp-audit-toggle" data-audit-btn="2" aria-pressed="false">
-                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" /></svg>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" /></svg>
                 <span>Mark verified</span>
               </button>
             </div>
@@ -3842,7 +3966,7 @@
             <div class="pp-audit-card__top">
               <div class="pp-audit-card__id">
                 <span class="pp-audit-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                     <path d="M12 3l7 3v5.5c0 4.5-3 8.4-7 9.5-4-1.1-7-5-7-9.5V6l7-3z" />
                     <path d="M9.2 12.2l1.8 1.8 3.8-4" />
                   </svg>
@@ -3850,7 +3974,7 @@
                 <span class="pp-audit-card__num" aria-hidden="true">03</span>
               </div>
               <button type="button" class="pp-audit-toggle" data-audit-btn="3" aria-pressed="false">
-                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" /></svg>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" /></svg>
                 <span>Mark verified</span>
               </button>
             </div>
@@ -3864,7 +3988,7 @@
             <div class="pp-audit-card__top">
               <div class="pp-audit-card__id">
                 <span class="pp-audit-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                     <circle cx="12" cy="12" r="8.5" />
                     <path d="M3.5 12h17" />
                     <path d="M12 3.5c2.6 2.5 3.9 5.3 3.9 8.5s-1.3 6-3.9 8.5c-2.6-2.5-3.9-5.3-3.9-8.5s1.3-6 3.9-8.5z" />
@@ -3873,7 +3997,7 @@
                 <span class="pp-audit-card__num" aria-hidden="true">04</span>
               </div>
               <button type="button" class="pp-audit-toggle" data-audit-btn="4" aria-pressed="false">
-                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" /></svg>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" /></svg>
                 <span>Mark verified</span>
               </button>
             </div>
@@ -4173,7 +4297,7 @@
         </div>
 
         <div class="pp-note-strip reveal" style="max-width:1020px;">
-          <svg class="pp-note-strip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="pp-note-strip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 2L4 5.5v6c0 5 3.4 9.5 8 10.5 4.6-1 8-5.5 8-10.5v-6L12 2z" />
             <path d="M9.5 12l1.8 1.8L15 10" />
           </svg>
@@ -4213,31 +4337,31 @@
               <div class="pp-wf-sources" role="group" aria-label="Choose an asset to inspect">
                 <button type="button" class="pp-wf-pill" data-wf-select="mf" data-wf-tags="all,mf,leaks,shifts" aria-pressed="false">
                   <span class="pp-wf-pill__badge" style="background:rgba(125,180,255,0.18);color:#93c5fd;" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="8" r="3.5"/><circle cx="10" cy="8" r="3.5"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6.5" cy="8" r="3.5"/><circle cx="10" cy="8" r="3.5"/></svg>
                   </span>
                   <span>Mutual Funds</span>
                 </button>
                 <button type="button" class="pp-wf-pill" data-wf-select="cash" data-wf-tags="all,cash,leaks,shifts" aria-pressed="false">
                   <span class="pp-wf-pill__badge" style="background:rgba(232,184,125,0.2);color:#e8b87d;" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 6.5L8 3.5l5.5 3v6H2.5v-6z"/><path d="M6 12.5V9h4v3.5"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 6.5L8 3.5l5.5 3v6H2.5v-6z"/><path d="M6 12.5V9h4v3.5"/></svg>
                   </span>
                   <span>Business Cash</span>
                 </button>
                 <button type="button" class="pp-wf-pill" data-wf-select="stocks" data-wf-tags="all,stocks,leaks,value" aria-pressed="false">
                   <span class="pp-wf-pill__badge" style="background:rgba(45,212,191,0.18);color:#2dd4bf;" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 11.5L6 8l2.5 2L13.5 4.5"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 11.5L6 8l2.5 2L13.5 4.5"/></svg>
                   </span>
                   <span>Direct Stocks</span>
                 </button>
                 <button type="button" class="pp-wf-pill" data-wf-select="gold" data-wf-tags="all,gold,shifts" aria-pressed="false">
                   <span class="pp-wf-pill__badge" style="background:rgba(167,139,250,0.2);color:#c4b5fd;" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="8,2.5 13,5.5 8,8.5 3,5.5"/><path d="M3 9.5l5 3 5-3"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="8,2.5 13,5.5 8,8.5 3,5.5"/><path d="M3 9.5l5 3 5-3"/></svg>
                   </span>
                   <span>Gold &amp; Debt</span>
                 </button>
                 <button type="button" class="pp-wf-pill" data-wf-select="global" data-wf-tags="all,global,shifts,value" aria-pressed="false">
                   <span class="pp-wf-pill__badge" style="background:rgba(235,128,128,0.2);color:#eb8080;" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c1.8 1.6 2.6 3.5 2.6 5.5S9.8 11.9 8 13.5C6.2 11.9 5.4 10 5.4 8S6.2 4.1 8 2.5z"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c1.8 1.6 2.6 3.5 2.6 5.5S9.8 11.9 8 13.5C6.2 11.9 5.4 10 5.4 8S6.2 4.1 8 2.5z"/></svg>
                   </span>
                   <span>Global &amp; Currency</span>
                 </button>
@@ -4562,10 +4686,10 @@
           <div class="pp-principal-showcase reveal">
             <div class="pp-principal-grid">
               <div style="display:flex;flex-direction:column;gap:20px;">
-                <p class="t-body t-body--ink" style="font-size:17.5px;line-height:1.66;">
+                <p class="t-body t-body--ink" style="font-size: 1.0938rem;line-height:1.66;">
                   Most advisory firms introduce a senior partner on day one and hand you to junior staff the next week. By strict policy, RRP &amp; Partners operates with zero delegation. Every diagnostic assessment and every private session is led personally by Managing Principal Renjith R Pillai, bringing 16 years of live market experience starting as a stock market research analyst before evolving into an independent professional trader who built his own analytical methods.
                 </p>
-                <p class="t-body" style="font-size:15.5px;">
+                <p class="t-body" style="font-size: 0.9688rem;">
                   Formal mandate agreements, corporate invoicing, compliance standards, and confidentiality are governed by The Happiness Company Business Solutions Pvt. Ltd.
                 </p>
               </div>
@@ -4573,9 +4697,11 @@
               <!-- Preserved Monochrome Dummy Portrait Placeholder (Borderless Steep Editorial Crop) -->
               <figure class="pp-portrait-card">
                 <div class="pp-portrait-media">
-                  <img src="assets/mentor-portrait.png"
+                  <img src="assets/mentor-portrait-840.jpg"
+                    srcset="assets/mentor-portrait-420.jpg 420w, assets/mentor-portrait-640.jpg 640w, assets/mentor-portrait-840.jpg 840w"
+                    sizes="(max-width: 960px) 280px, 420px"
                     alt="Monochrome portrait of Renjith R Pillai, Managing Principal at RRP & Partners."
-                    class="pp-portrait-img" width="800" height="920" loading="lazy">
+                    class="pp-portrait-img" width="840" height="966" loading="lazy" decoding="async">
                 </div>
                 <figcaption class="pp-portrait-caption">
                   Renjith R Pillai | Managing Principal, 16 Years in Financial Markets
@@ -4588,7 +4714,7 @@
 
           <!-- Part B: Equal-Peer Boundary With Your Chartered Accountant -->
           <div class="prose-narrow reveal">
-            <p class="t-body t-body--ink" style="font-size:17px;">
+            <p class="t-body t-body--ink" style="font-size: 1.0625rem;">
               A cardiologist never asks an orthopedic surgeon to read an angiogram. Both hold equal authority, and their domains never collide. Your Chartered Accountant protects your tax architecture, statutory audits, and compliance. RRP &amp; Partners builds your independent judgment across mutual fund audits, macroeconomics, and live market mechanics. Any tax-sensitive transitions, including Regular-to-Direct planning, exit loads, or capital gains timing, always remain coordinated directly with your Chartered Accountant.
             </p>
           </div>
@@ -4663,7 +4789,7 @@
 
           <!-- Gatekeeper Brief Note (Warm Steep Editorial Cream) -->
           <div class="pp-note-strip pp-note-strip--cream reveal">
-            <svg class="pp-note-strip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="pp-note-strip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
               <line x1="8" y1="13" x2="16" y2="13" />
@@ -4723,7 +4849,7 @@
 
           <!-- Mandate Scoping & Discretion Band -->
           <div class="pp-pricing-band reveal">
-            <p class="t-body t-body--ink" style="font-size:16px;">
+            <p class="t-body t-body--ink" style="font-size: 1rem;">
               Like senior specialist counsel, mandate fees are scoped individually based on your starting baseline, mandate scope, and Principal calendar priority, with exact written terms confirmed before any commitment. We maintain zero group chats, zero public client lists, and zero published testimonials. Coaching builds independent judgment and disciplined risk habits; it never eliminates market uncertainty or prevents financial loss.
             </p>
             <div class="pp-pricing-factors" aria-hidden="true">
@@ -5060,7 +5186,7 @@
         var activeTab = consoleTabs[activeConsoleIdx];
         if (tabsRail && activeTab && tabsRail.scrollWidth > tabsRail.clientWidth) {
           var targetLeft = activeTab.offsetLeft - (tabsRail.clientWidth - activeTab.offsetWidth) / 2;
-          tabsRail.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+          tabsRail.scrollTo({ left: Math.max(0, targetLeft), behavior: autoCycleEnabled ? 'smooth' : 'auto' });
         }
         if (!userInitiated) restartAutoCycle();
       }
